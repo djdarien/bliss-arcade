@@ -156,7 +156,43 @@ const GAMES = [
     url: "https://nfsunderground2.site/",
     icon: "neon",
     pinned: false
+  },
+  {
+    id: "wow-wotlk",
+    title: "World of Warcraft: Wrath of the Lich King",
+    short: "WoW: WotLK",
+    desc: "Wrath of the Lich King in your browser — Northrend awaits, hero.",
+    year: 2008,
+    category: "MMO",
+    subfolder: "World of Warcraft",
+    url: "https://menethil.stream/play/?lang=enUS",
+    icon: "wow",
+    pinned: true
+  },
+  {
+    id: "wow-classic",
+    title: "Classic WoW",
+    short: "Classic WoW",
+    desc: "Vanilla World of Warcraft in the browser — the original Azeroth.",
+    year: 2004,
+    category: "MMO",
+    subfolder: "World of Warcraft",
+    url: "https://play.keldurn.com/login",
+    icon: "wow",
+    pinned: false
+  },
+  {
+    id: "doom",
+    title: "DOOM Classic Multiplayer",
+    short: "DOOM",
+    desc: "The 1993 classic, multiplayer in your browser. Rip and tear.",
+    year: 1993,
+    category: "Shooters",
+    subfolder: "Arena FPS",
+    url: "https://silentspacemarine.com/",
+    icon: "doom",
+    pinned: false
   }
 ];
 
-const CATEGORIES = ["Shooters", "Racing"];
+const CATEGORIES = ["Shooters", "Racing", "MMO"];

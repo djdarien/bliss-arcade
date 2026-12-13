@@ -25,6 +25,8 @@
     quake: '<svg viewBox="0 0 48 48" aria-hidden="true"><text x="23" y="37" text-anchor="middle" font-size="32" font-weight="900" font-family="Arial,sans-serif" fill="#d32f22">Q</text><path d="M30 34l9 8" stroke="#d32f22" stroke-width="4" stroke-linecap="round"/></svg>',
     cs: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="none" stroke="#f2a900" stroke-width="3"/><path d="M24 3v11M24 34v11M3 24h11M34 24h11" stroke="#f2a900" stroke-width="3"/><circle cx="24" cy="24" r="2.6" fill="#f2a900"/></svg>',
     bomb: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="29" r="14" fill="#2b2b2b" stroke="#111" stroke-width="2"/><ellipse cx="16" cy="23" rx="5" ry="3" fill="#8a97a8" transform="rotate(-25 16 23)"/><rect x="27" y="13" width="7" height="6" rx="1.5" fill="#7d5a2e"/><path d="M31 14c2-6 7-9 11-8" fill="none" stroke="#c98a4b" stroke-width="2.6"/><path d="M43 3l1.6 3.4L48 8l-3.4 1.6L43 13l-1.6-3.4L38 8l3.4-1.6z" fill="#ffd94d"/></svg>',
+    wow: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l5 7-5 3-5-3z" fill="#f2b705"/><path d="M10 12l7 22h14l7-22-9 3-5 10-5-10z" fill="#1f4e79" stroke="#f2b705" stroke-width="2"/><path d="M24 44l-4-6h8z" fill="#f2b705"/><text x="24" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffd94d" font-family="Georgia,serif">W</text></svg>',
+    doom: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20l4 10v12a12 12 0 0 1-24 0V16z" fill="#4a6741" stroke="#2c3e24" stroke-width="2"/><rect x="16" y="18" width="16" height="6" rx="3" fill="#0e1a0c"/><circle cx="20" cy="21" r="1.6" fill="#ff3b30"/><circle cx="28" cy="21" r="1.6" fill="#ff3b30"/><path d="M10 30l4 4M38 30l-4 4" stroke="#2c3e24" stroke-width="3" stroke-linecap="round"/><path d="M18 40h12l-2 4h-8z" fill="#7a4a21"/></svg>',
     target: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#e23b3b"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="4.5" fill="#e23b3b"/></svg>',
     soundOn: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h7l12 10V9L15 19z" fill="#fff"/><path d="M32 17a10 10 0 0 1 0 14M36 12a16 16 0 0 1 0 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
     soundOff: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h7l12 10V9L15 19z" fill="#fff"/><path d="M32 18l12 12M44 18L32 30" stroke="#ff6b5e" stroke-width="3.4" stroke-linecap="round"/></svg>',
@@ -76,31 +78,53 @@
   }
   function saveSettings() { saveJSON(KEYS.settings, settings); }
 
-  /* ---------------- sounds (synthesised, no copyrighted XP audio) ---------------- */
-  let audioCtx = null;
-  let userGestured = false;
-  document.addEventListener("pointerdown", () => { userGestured = true; });
-  document.addEventListener("keydown", () => { userGestured = true; });
-  function tone(freq, t0, dur, type, vol) {
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = type || "sine"; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime + t0);
-    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t0 + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + 0.02);
+  /* ---------------- sounds (real Windows XP sounds, assets/sounds/) ---------------- */
+  const SOUNDS = {
+    click: "assets/sounds/click.wav",       // Windows Navigation Start
+    open: "assets/sounds/menu.wav",         // Windows XP Menu Command
+    close: "assets/sounds/click.wav",       // Windows Navigation Start
+    minimize: "assets/sounds/minimize.wav", // Windows XP Minimize
+    restore: "assets/sounds/restore.wav",   // Windows XP Restore
+    startup: "assets/sounds/startup.wav",   // Windows XP Startup
+    power: "assets/sounds/shutdown.wav",    // Windows XP Shutdown
+    logon: "assets/sounds/logon.wav",       // Windows XP Logon Sound
+    logoff: "assets/sounds/logoff.wav",     // Windows XP Logoff Sound
+    error: "assets/sounds/error.wav"        // Windows XP Error
+  };
+  const audioEls = {};
+  function getAudio(kind) {
+    if (!audioEls[kind]) {
+      const a = new Audio(SOUNDS[kind]);
+      a.volume = 0.5;
+      a.preload = "auto";
+      audioEls[kind] = a;
+    }
+    return audioEls[kind];
   }
   function playSound(kind) {
-    if (!settings.sound || !userGestured) return;
+    if (!settings.sound || !SOUNDS[kind]) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      if (kind === "click") tone(880, 0, 0.07, "triangle", 0.05);
-      else if (kind === "open") { tone(659, 0, 0.1, "triangle", 0.05); tone(880, 0.08, 0.12, "triangle", 0.05); }
-      else if (kind === "close") { tone(880, 0, 0.08, "triangle", 0.045); tone(587, 0.07, 0.11, "triangle", 0.045); }
-      else if (kind === "startup") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.22, "triangle", 0.06));
-      else if (kind === "power") { tone(784, 0, 0.12, "triangle", 0.05); tone(523, 0.11, 0.2, "triangle", 0.05); }
+      const a = getAudio(kind);
+      a.currentTime = 0;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => { /* autoplay blocked or audio unavailable — portal still works */ });
     } catch (e) { /* audio unavailable — portal still works */ }
   }
+  /* Startup jingle: browsers block audio until the user interacts, so try on
+     load and retry on the first gesture — whichever comes first wins. */
+  let startupPlayed = false;
+  function tryStartupSound() {
+    if (startupPlayed || !settings.sound) return;
+    try {
+      const a = getAudio("startup");
+      const p = a.play();
+      if (p && p.then) p.then(() => { startupPlayed = true; }).catch(() => {});
+      else startupPlayed = true;
+    } catch (e) { /* will retry on the next gesture */ }
+  }
+  document.addEventListener("pointerdown", tryStartupSound);
+  document.addEventListener("keydown", tryStartupSound);
+  tryStartupSound();
 
   /* ---------------- launching games ---------------- */
   const lastLaunch = {};
@@ -218,8 +242,8 @@
     taskBtn.innerHTML = (opts.icon || "") + "<span>" + esc(opts.title) + "</span>";
     taskBtn.addEventListener("click", () => {
       const w = windows.get(opts.id); if (!w) return;
-      if (w.minimized) { w.minimized = false; w.el.classList.remove("minimized"); focusWindow(opts.id); }
-      else if (activeId === opts.id) { w.minimized = true; w.el.classList.add("minimized"); taskBtn.classList.remove("active"); activeId = null; }
+      if (w.minimized) { w.minimized = false; w.el.classList.remove("minimized"); playSound("restore"); focusWindow(opts.id); }
+      else if (activeId === opts.id) { w.minimized = true; w.el.classList.add("minimized"); playSound("minimize"); taskBtn.classList.remove("active"); activeId = null; }
       else focusWindow(opts.id);
     });
     byId("task-buttons").appendChild(taskBtn);
@@ -229,7 +253,7 @@
 
     el.querySelector('[data-act="close"]').addEventListener("click", () => closeWindow(opts.id));
     el.querySelector('[data-act="min"]').addEventListener("click", () => {
-      win.minimized = true; el.classList.add("minimized"); taskBtn.classList.remove("active");
+      win.minimized = true; el.classList.add("minimized"); playSound("minimize"); taskBtn.classList.remove("active");
       if (activeId === opts.id) activeId = null;
     });
     const maxBtn = el.querySelector('[data-act="max"]');
@@ -237,6 +261,7 @@
       win.maximized = !win.maximized;
       el.classList.toggle("maximized", win.maximized);
       maxBtn.textContent = win.maximized ? "❐" : "▢";
+      playSound("restore");
       focusWindow(opts.id);
     };
     maxBtn.addEventListener("click", toggleMax);
@@ -521,6 +546,7 @@
   }
 
   /* ---------------- Start menu ---------------- */
+  let lastSearchEmpty = false; // error sound only on the first empty search result
   function gameMenuRow(g) {
     return '<button class="menu-item" data-launch="' + g.id + '">' + gameIcon(g) +
       '<span><span class="m-title">' + esc(g.title) + '</span><span class="m-sub">' + esc(g.category) + " · " + g.year + "</span></span></button>";
@@ -531,9 +557,12 @@
     let html = "";
     if (q) {
       const results = GAMES.filter(g => (g.title + " " + g.short + " " + g.category + " " + g.subfolder).toLowerCase().includes(q));
+      if (results.length === 0 && !lastSearchEmpty) playSound("error");
+      lastSearchEmpty = results.length === 0;
       html = '<div class="menu-caption">SEARCH RESULTS</div>' +
         (results.length ? results.map(gameMenuRow).join("") : '<div class="empty-note">No games match “' + esc(search) + '”.</div>');
     } else {
+      lastSearchEmpty = false;
       const favs = getFavorites();
       html += favs.map(gameMenuRow).join("");
       const recentGames = recents.map(gameById).filter(Boolean).filter(g => !favs.includes(g));
@@ -643,10 +672,10 @@
   const startOpen = () => byId("start-menu").classList.contains("show");
 
   /* ---------------- power / login flow ---------------- */
-  function showShutdown(text, then) {
+  function showShutdown(text, then, sound) {
     byId("shutdown-text").textContent = text;
     byId("shutdown-screen").classList.add("show");
-    playSound("power");
+    playSound(sound || "power");
     setTimeout(() => {
       byId("shutdown-screen").classList.remove("show");
       if (then) then();
@@ -721,7 +750,7 @@
   byId("start-search").addEventListener("input", e => renderStartLeft(e.target.value));
 
   byId("turnoff-btn").addEventListener("click", () => { closeStart(); byId("power-dialog").classList.add("show"); playSound("click"); });
-  byId("logoff-btn").addEventListener("click", () => { closeStart(); closeAllWindows(); showShutdown("Logging off…", () => showLogin("Logging on…")); });
+  byId("logoff-btn").addEventListener("click", () => { closeStart(); closeAllWindows(); showShutdown("Logging off…", () => showLogin("Logging on…"), "logoff"); });
   byId("power-cancel").addEventListener("click", () => byId("power-dialog").classList.remove("show"));
   byId("power-standby").addEventListener("click", () => powerOff("standby"));
   byId("power-restart").addEventListener("click", () => powerOff("restart"));
@@ -734,7 +763,7 @@
     setTimeout(() => {
       byId("login-screen").classList.remove("show");
       byId("login-status").classList.remove("show");
-      playSound("startup");
+      playSound("logon");
     }, 1000);
   });
 
