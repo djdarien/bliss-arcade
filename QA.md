@@ -1,5 +1,34 @@
 # Bliss Arcade — QA report
 
+## Update — Dec 13, 2026, ~5:30 PM ET: "Awesome" Easter egg + embedded Windows XP Tour
+
+- **Awesome Easter egg:** Start → All Programs → EASTER EGGS → **Awesome**. Opens a
+  window with a rainbow "AWESOME!" heading, an Awesome-O-Meter bar that fills to
+  100%, and a Celebrate button that plays the XP Logon sound and cycles six
+  XP-era joke lines. New `awesome` star icon in `js/app.js`.
+- **Windows XP Tour (embedded):** Start → All Programs → ACCESSORIES →
+  **Windows XP Tour** (label exactly as requested). Opens the tour from
+  https://logonoff.co/projects/windowsxptour/mmTour/index.html inside an
+  iframe window on the simulated desktop (site's existing window system,
+  `openXpTour()`), NOT a new tab. New `tour` icon in `js/app.js`.
+- Tour framing verified before wiring in: tour page returns **HTTP 200** with
+  **no `X-Frame-Options` and no `Content-Security-Policy` frame-ancestors**
+  header, so framing is allowed. Its dependencies also resolve: Ruffle player
+  script on unpkg (302 → versioned file, normal) and the tour SWF on
+  mirror0.logonoff.co (HTTP 200). The tour is a Flash tour played through
+  Ruffle, so it needs scripts + the SWF — the iframe is intentionally NOT
+  sandboxed, to avoid breaking it.
+- `node --check` passes on `js/app.js` and `js/games.js`; all local routes
+  (`/`, `index.html`, `css/xp.css`, `js/app.js`, `js/games.js`) served HTTP 200
+  from a local server. New CSS classes (`.tour-frame`, `.tour-loading`,
+  `.awesome-big`, `.awesome-meter`, `.awesome-fill`, `.awesome-line`) present
+  in `css/xp.css`; Awesome pulse animation disabled under
+  `prefers-reduced-motion`.
+- Live browser check of the embed rendering (Start → Programs → Awesome and the
+  Tour window actually rendering) still needs a real-browser pass — the tour
+  page carries a Cloudflare bot-management script, so the final render check
+  should be done in Mac Chrome.
+
 ## Update — Dec 13, 2026, ~3:15 PM ET: real XP sounds + 3 new games
 
 - 16 games in `js/games.js`, 3 categories (`Shooters`, `Racing`, `MMO` — new).

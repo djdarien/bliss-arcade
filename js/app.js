@@ -30,7 +30,9 @@
     target: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#e23b3b"/><circle cx="24" cy="24" r="10" fill="#fff"/><circle cx="24" cy="24" r="4.5" fill="#e23b3b"/></svg>',
     soundOn: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h7l12 10V9L15 19z" fill="#fff"/><path d="M32 17a10 10 0 0 1 0 14M36 12a16 16 0 0 1 0 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
     soundOff: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h7l12 10V9L15 19z" fill="#fff"/><path d="M32 18l12 12M44 18L32 30" stroke="#ff6b5e" stroke-width="3.4" stroke-linecap="round"/></svg>',
-    allprograms: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="#2b3a55"/><circle cx="16" cy="24" r="3" fill="#6ee7ff"/><circle cx="26" cy="28" r="2.4" fill="#ff8a7a"/><circle cx="32" cy="20" r="2.4" fill="#ffd166"/><rect x="12" y="15" width="12" height="3" rx="1.5" fill="#8fb7e8"/></svg>'
+    allprograms: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="#2b3a55"/><circle cx="16" cy="24" r="3" fill="#6ee7ff"/><circle cx="26" cy="28" r="2.4" fill="#ff8a7a"/><circle cx="32" cy="20" r="2.4" fill="#ffd166"/><rect x="12" y="15" width="12" height="3" rx="1.5" fill="#8fb7e8"/></svg>',
+    awesome: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12 13 2-9.5 9 2.5 13-12-6.5L12 40l2.5-13L5 17l13-2z" fill="#f2b705" stroke="#b97e02" stroke-width="2"/><circle cx="20" cy="22" r="1.8" fill="#7a4a00"/><circle cx="28" cy="22" r="1.8" fill="#7a4a00"/><path d="M19 28c2 2 8 2 10 0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round"/></svg>',
+    tour: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="27" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="9" y="11" width="30" height="21" rx="2" fill="#2b6cb0"/><path d="M20 15l12 6-12 6z" fill="#fff"/><rect x="18" y="37" width="12" height="4" fill="#9aa7ba"/><rect x="12" y="41" width="24" height="3" rx="1.5" fill="#7d8aa0"/></svg>'
   };
   const gameIcon = g => I[g.icon] || I.target;
   const byId = id => document.getElementById(id);
@@ -545,6 +547,59 @@
     });
   }
 
+  /* ---------------- Awesome Easter egg + Windows XP Tour ---------------- */
+  const AWESOME_LINES = [
+    "It is now safe to turn off your computer. Just kidding — keep playing.",
+    "Clippy has left the chat.",
+    "You have 0 unread messages. Bliss.",
+    "Dial-up tone not included. Your ears thank you.",
+    "This computer is 100% awesome. Please do not adjust your monitor.",
+    "You found the secret menu. There is no prize — the prize was the clicking."
+  ];
+  function openAwesome() {
+    let lineIdx = 0;
+    openWindow({
+      id: "awesome", title: "Awesome", icon: I.awesome, width: 520, height: 440,
+      html: '<div class="stack" style="text-align:center">' +
+        '<div class="awesome-big">AWESOME!</div>' +
+        "<p><strong>You found it!</strong> The hidden Awesome button, tucked away in All Programs where only the truly curious look.</p>" +
+        "<p>Bliss Arcade has scanned this computer and the results are in:</p>" +
+        '<div class="awesome-meter"><div class="awesome-fill" id="awesome-fill"></div></div>' +
+        "<p><strong>Awesome level: 100%</strong> — certified, no download required.</p>" +
+        '<p class="awesome-line" id="awesome-line">“It is now safe to turn off your computer. Just kidding — keep playing.”</p>' +
+        '<p><button class="xp-btn primary" id="awesome-celebrate">Celebrate 🎉</button></p>' +
+        "<p style=\"color:#888;font-size:12px\">Psst — now you know. Tell Dad, or keep it our little secret.</p>" +
+        "</div>",
+      onOpen(body) {
+        const fill = body.querySelector("#awesome-fill");
+        const line = body.querySelector("#awesome-line");
+        setTimeout(() => { if (fill) fill.style.width = "100%"; }, 80);
+        body.querySelector("#awesome-celebrate").addEventListener("click", () => {
+          lineIdx = (lineIdx + 1) % AWESOME_LINES.length;
+          line.textContent = "“" + AWESOME_LINES[lineIdx] + "”";
+          playSound("logon");
+        });
+      }
+    });
+  }
+  const XP_TOUR_URL = "https://logonoff.co/projects/windowsxptour/mmTour/index.html";
+  function openXpTour() {
+    openWindow({
+      id: "xptour", title: "Windows XP Tour", icon: I.tour, width: 860, height: 600, flush: true,
+      html: '<div class="tour-loading" id="tour-loading"><span class="spinner"></span> Loading the Windows XP Tour…</div>' +
+        '<iframe class="tour-frame" src="' + XP_TOUR_URL + '" title="Windows XP Tour" allow="autoplay; fullscreen"></iframe>',
+      onOpen(body) {
+        body.classList.add("tour-body");
+        const frame = body.querySelector(".tour-frame");
+        const loading = body.querySelector("#tour-loading");
+        frame.addEventListener("load", () => { if (loading) loading.remove(); });
+        // If the tour never loads, the loading note stays visible instead of
+        // failing silently — the tour site allows framing (no X-Frame-Options
+        // or frame-ancestors header), so it should load.
+      }
+    });
+  }
+
   /* ---------------- Start menu ---------------- */
   let lastSearchEmpty = false; // error sound only on the first empty search result
   function gameMenuRow(g) {
@@ -623,15 +678,18 @@
         '<div class="prog-submenu">' + sub + "</div></div>";
     });
     html += '<div class="menu-sep"></div><div class="prog-caption">ACCESSORIES</div>' +
+      '<button class="menu-item" data-prog="xptour">' + I.tour + '<span class="m-title">Windows XP Tour</span></button>' +
       '<button class="menu-item" data-prog="mygames">' + I.gamesfolder + '<span class="m-title">My Games window</span></button>' +
       '<button class="menu-item" data-prog="computer">' + I.computer + '<span class="m-title">My Computer</span></button>' +
       '<button class="menu-item" data-prog="settings">' + I.gear + '<span class="m-title">Control Panel</span></button>' +
-      '<button class="menu-item" data-prog="help">' + I.help + '<span class="m-title">Help and Support</span></button>';
+      '<button class="menu-item" data-prog="help">' + I.help + '<span class="m-title">Help and Support</span></button>' +
+      '<div class="menu-sep"></div><div class="prog-caption">EASTER EGGS</div>' +
+      '<button class="menu-item" data-prog="awesome">' + I.awesome + '<span class="m-title">Awesome</span></button>';
     panel.innerHTML = html;
     panel.querySelectorAll("[data-launch]").forEach(b => b.addEventListener("click", () => launchGame(gameById(b.dataset.launch))));
     panel.querySelectorAll("[data-prog]").forEach(b => b.addEventListener("click", () => {
       closeStart(); playSound("click");
-      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp })[b.dataset.prog]();
+      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp, xptour: openXpTour, awesome: openAwesome })[b.dataset.prog]();
     }));
     panel.querySelectorAll(".prog-folder").forEach(folder => {
       const btn = folder.querySelector(".menu-item");

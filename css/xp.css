@@ -230,6 +230,26 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 .drive-row:hover { background: #dcedfc; }
 .drive-row svg { width: 36px; height: 36px; flex: none; }
 
+/* embedded Windows XP Tour (iframe fills the window) */
+.window-body.tour-body { position: relative; overflow: hidden; }
+.tour-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.tour-loading {
+  position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+  gap: 12px; background: #ece9d8; font-size: 14px; color: #333;
+}
+
+/* Awesome Easter egg */
+.awesome-big {
+  font-size: 46px; font-weight: bold; text-align: center; letter-spacing: 1px;
+  background: linear-gradient(90deg,#f26522,#f2b705,#3c873c,#2b7cd3,#7a3fd1);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: awesomePulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes awesomePulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+.awesome-meter { height: 22px; border: 1px solid #7f7f7f; border-radius: 3px; background: #fff; overflow: hidden; }
+.awesome-fill { height: 100%; width: 0; background: linear-gradient(90deg,#0997ff,#3c873c); transition: width 1s ease; }
+.awesome-line { min-height: 2.4em; font-style: italic; color: #444; text-align: center; }
+
 /* ---- taskbar ---- */
 #taskbar {
   position: fixed; left: 0; right: 0; bottom: 0; height: 36px; z-index: 1000;
@@ -429,6 +449,7 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2.4s; }
+  .awesome-big { animation: none; }
 }
 
 /* ---- small screens ---- */
