@@ -32,7 +32,8 @@
     soundOff: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h7l12 10V9L15 19z" fill="#fff"/><path d="M32 18l12 12M44 18L32 30" stroke="#ff6b5e" stroke-width="3.4" stroke-linecap="round"/></svg>',
     allprograms: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="#2b3a55"/><circle cx="16" cy="24" r="3" fill="#6ee7ff"/><circle cx="26" cy="28" r="2.4" fill="#ff8a7a"/><circle cx="32" cy="20" r="2.4" fill="#ffd166"/><rect x="12" y="15" width="12" height="3" rx="1.5" fill="#8fb7e8"/></svg>',
     awesome: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12 13 2-9.5 9 2.5 13-12-6.5L12 40l2.5-13L5 17l13-2z" fill="#f2b705" stroke="#b97e02" stroke-width="2"/><circle cx="20" cy="22" r="1.8" fill="#7a4a00"/><circle cx="28" cy="22" r="1.8" fill="#7a4a00"/><path d="M19 28c2 2 8 2 10 0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round"/></svg>',
-    tour: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="27" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="9" y="11" width="30" height="21" rx="2" fill="#2b6cb0"/><path d="M20 15l12 6-12 6z" fill="#fff"/><rect x="18" y="37" width="12" height="4" fill="#9aa7ba"/><rect x="12" y="41" width="24" height="3" rx="1.5" fill="#7d8aa0"/></svg>'
+    tour: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="27" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="9" y="11" width="30" height="21" rx="2" fill="#2b6cb0"/><path d="M20 15l12 6-12 6z" fill="#fff"/><rect x="18" y="37" width="12" height="4" fill="#9aa7ba"/><rect x="12" y="41" width="24" height="3" rx="1.5" fill="#7d8aa0"/></svg>',
+    aim: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#000" stroke-width="10"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g><g stroke="#ffdf00" stroke-width="6.5"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g></g><circle cx="61" cy="21" r="11" fill="#ffdf00" stroke="#000" stroke-width="3"/></svg>'
   };
   const gameIcon = g => I[g.icon] || I.target;
   const byId = id => document.getElementById(id);
@@ -157,7 +158,8 @@
     ["mygames", "My Games", I.gamesfolder, () => openMyGames("All Games")],
     ["recycle", "Recycle Bin", I.recycle, () => openRecycle()],
     ["control", "Control Panel", I.gear, () => openSettings()],
-    ["help", "Help and Support", I.help, () => openHelp()]
+    ["help", "Help and Support", I.help, () => openHelp()],
+    ["aim", "AIM", I.aim, () => openAim()]
   ];
   function renderDesktop() {
     const wrap = byId("desktop-icons");
@@ -600,6 +602,438 @@
     });
   }
 
+  /* ---------------- AIM 5.9 lobby chat (Supabase realtime) ----------------
+     Classic AOL Instant Messenger 5.9 look, built with original SVG/CSS
+     art (no AOL assets): a Sign On window (blue banner, ScreenName,
+     password row, Setup / Sign On) and an Instant Message window (menu
+     bar, history, formatting toolbar, input, Warn/Block/Expressions/
+     Games/Talk row, buddy list). The lobby is one public room — "Bliss
+     Arcade Lobby" — where everyone signed on sees each other's messages
+     live via Supabase Realtime + Presence. Sign-on is a screen name
+     only, no password, no account. The Supabase project URL + anon key
+     live in js/supabase-config.js; until the project exists and
+     supabase-setup.sql has been run, the Sign On window shows a
+     "being set up" note and stays disabled. Messages are filtered
+     client-side for obvious profanity; Darien removes anything worse
+     from the Supabase dashboard (Table Editor -> messages). */
+  const AIM_NAME_KEY = "bliss-arcade-aim-name-v1";
+  const AIM_NAMES_KEY = "bliss-arcade-aim-names-v1";
+  const AIM_SAVE_KEY = "bliss-arcade-aim-save-v1";
+  const AIM_AUTO_KEY = "bliss-arcade-aim-auto-v1";
+  const AIM_BLOCKED_KEY = "bliss-arcade-aim-blocked-v1";
+  const AIM_ROOM = "Bliss Arcade Lobby";
+  const AIM_BAD_WORDS = ["fuck", "shit", "bitch", "bastard", "asshole", "dick", "pussy", "cunt", "whore", "slut", "cock", "dickhead", "motherfucker"];
+  const AIM_FONTS = ["Tahoma", "Arial", "Verdana", "Times New Roman", "Comic Sans MS"];
+  const AIM_SIZES = [10, 12, 14, 18];
+  const AIM_SMILEYS = [[":)", "😊"], [":D", "😄"], [";)", "😉"], [":(", "☹️"], [":P", "😛"], [":o", "😮"], ["B)", "😎"], [":*", "😘"], ["<3", "❤️"]];
+  const AIM_KEY_SVG = '<svg class="aim59-key" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="#d32f22" stroke-width="2.4"/><path d="M12 12l8 8M16.5 16.5l2.5-2.5M19.5 19.5l2-2" stroke="#d32f22" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const AIM_WRENCH_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 5a14 14 0 0 0-13.5 17.5L5 33l7 7 10.5-10.5A14 14 0 0 0 40 16l-7.5 7.5-6-2-2-6L32 8A14 14 0 0 0 29 5z" fill="#f2b705" stroke="#8a6100" stroke-width="2"/></svg>';
+  const AIM_BLOCK_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#888" stroke-width="4"/><path d="M11 11l26 26" stroke="#d32f22" stroke-width="4" stroke-linecap="round"/></svg>';
+  const AIM_SMILEY_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#ffd94d" stroke="#b97e02" stroke-width="2"/><circle cx="18" cy="20" r="2.4" fill="#333"/><circle cx="30" cy="20" r="2.4" fill="#333"/><path d="M16 28c3 4 13 4 16 0" fill="none" stroke="#333" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const AIM_DICE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="18" height="18" rx="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="15" cy="19" r="2.2" fill="#333"/><rect x="24" y="20" width="18" height="18" rx="4" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="30" cy="26" r="2.2" fill="#333"/><circle cx="36" cy="32" r="2.2" fill="#333"/></svg>';
+  const AIM_TALK_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="18" r="9" fill="#f2c89b" stroke="#b97e02" stroke-width="2"/><path d="M8 40c2-8 7-11 12-11s10 3 12 11" fill="#2b6cb0"/><path d="M34 14a10 10 0 0 1 0 10M38 10a15 15 0 0 1 0 18" fill="none" stroke="#2b6cb0" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  let aimClient = null, aimChannel = null, aimName = null, aimSeenIds = new Set();
+  let aimCache = []; // {id, screen_name, body, client_id, created_at, temp}
+  let aimFmt = { b: false, i: false, u: false, font: "", size: "", color: "#000000" };
+  let aimBlocked = new Set((() => { try { return JSON.parse(localStorage.getItem(AIM_BLOCKED_KEY) || "[]"); } catch (e) { return []; } })());
+
+  function aimConfigured() {
+    const cfg = window.BLISS_SUPABASE || {};
+    return !!(cfg.url && cfg.anonKey && !/YOUR-/.test(cfg.url) && !/YOUR-/.test(cfg.anonKey) &&
+      typeof window.supabase !== "undefined" && window.supabase.createClient);
+  }
+  function aimSavedName() { try { return localStorage.getItem(AIM_NAME_KEY) || ""; } catch (e) { return ""; } }
+  function aimSavedNames() { try { return JSON.parse(localStorage.getItem(AIM_NAMES_KEY) || "[]"); } catch (e) { return []; } }
+  function aimAutoLogin() { try { return localStorage.getItem(AIM_AUTO_KEY) === "1"; } catch (e) { return false; } }
+  function aimSavePw() { try { return localStorage.getItem(AIM_SAVE_KEY) !== "0"; } catch (e) { return true; } }
+  function aimSaveBlocked() { try { localStorage.setItem(AIM_BLOCKED_KEY, JSON.stringify([...aimBlocked])); } catch (e) {} }
+  function aimFilter(text) {
+    let out = text;
+    AIM_BAD_WORDS.forEach(w => {
+      const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+      out = out.replace(re, m => "*".repeat(m.length));
+    });
+    return out;
+  }
+  function aimTime(ts) {
+    try { return new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+    catch (e) { return ""; }
+  }
+  /* Formatting markers survive as plain text in the DB ([b]…[/b] etc.),
+     so one `body` column carries bold/italic/underline/font/size/color.
+     Rendered only after HTML-escaping, so markers can't inject markup. */
+  function aimWrapBody(text) {
+    let open = "", close = "";
+    if (aimFmt.font) { open += "[font=" + aimFmt.font + "]"; close = "[/font]" + close; }
+    if (aimFmt.size) { open += "[size=" + aimFmt.size + "]"; close = "[/size]" + close; }
+    if (aimFmt.color && aimFmt.color !== "#000000") { open += "[color=" + aimFmt.color + "]"; close = "[/color]" + close; }
+    if (aimFmt.b) { open += "[b]"; close = "[/b]" + close; }
+    if (aimFmt.i) { open += "[i]"; close = "[/i]" + close; }
+    if (aimFmt.u) { open += "[u]"; close = "[/u]" + close; }
+    return open + text + close;
+  }
+  function aimRenderBody(text) {
+    let h = esc(text);
+    h = h.replace(/\[b\]/g, "<b>").replace(/\[\/b\]/g, "</b>");
+    h = h.replace(/\[i\]/g, "<i>").replace(/\[\/i\]/g, "</i>");
+    h = h.replace(/\[u\]/g, "<u>").replace(/\[\/u\]/g, "</u>");
+    h = h.replace(/\[color=(#[0-9a-fA-F]{6})\]/g, '<span style="color:$1">').replace(/\[\/color\]/g, "</span>");
+    h = h.replace(/\[font=(Tahoma|Arial|Verdana|Times New Roman|Comic Sans MS)\]/g, '<span style="font-family:$1, Tahoma, sans-serif">').replace(/\[\/font\]/g, "</span>");
+    h = h.replace(/\[size=(10|12|14|18)\]/g, '<span style="font-size:$1px">').replace(/\[\/size\]/g, "</span>");
+    AIM_SMILEYS.forEach(([txt, emoji]) => { h = h.split(esc(txt)).join(emoji); });
+    h = h.replace(/https?:\/\/[^\s<]+/g, url => '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>");
+    return h;
+  }
+  function aimMsgHTML(row) {
+    const own = row.screen_name === aimName;
+    return '<div class="aim59-msg' + (own ? " own" : "") + (row.temp ? " temp" : "") + '"' + (row.client_id ? ' data-cid="' + esc(row.client_id) + '"' : "") + ">" +
+      '<span class="aim-time">' + esc(aimTime(row.created_at)) + "</span> " +
+      '<span class="aim-who">' + esc(row.screen_name) + ":</span> " +
+      "<span>" + aimRenderBody(row.body) + "</span></div>";
+  }
+  function aimRenderLog() {
+    const log = byId("aim59-log");
+    if (!log) return;
+    const visible = aimCache.filter(r => r.screen_name === aimName || !aimBlocked.has(r.screen_name));
+    log.innerHTML = visible.length ? visible.map(aimMsgHTML).join("") : '<div class="empty-note">No messages yet — say hi!</div>';
+    log.scrollTop = log.scrollHeight;
+  }
+  function aimAppendRow(row, temp) {
+    if (row.id && aimSeenIds.has(row.id)) return;
+    if (row.id) aimSeenIds.add(row.id);
+    if (row.client_id) {
+      const ex = aimCache.find(r => r.client_id === row.client_id);
+      if (ex) { ex.temp = false; aimRenderLog(); return; } // our own echo — just confirm it
+    }
+    aimCache.push({ id: row.id || null, screen_name: row.screen_name, body: row.body, client_id: row.client_id || null, created_at: row.created_at, temp: !!temp });
+    if (aimCache.length > 100) aimCache = aimCache.slice(-100);
+    aimRenderLog();
+  }
+  function aimSetStatus(text) {
+    const s = byId("aim59-status");
+    if (s) s.textContent = text || "";
+  }
+  function aimRenderBuddies() {
+    const list = byId("aim59-buddy-list"), count = byId("aim59-count");
+    if (!list || !aimChannel) return;
+    const state = aimChannel.presenceState();
+    const names = [];
+    Object.keys(state).forEach(key => {
+      state[key].forEach(p => { if (p.screen_name) names.push(p.screen_name); });
+    });
+    const unique = [...new Set(names)].sort((a, b) => a.localeCompare(b));
+    list.innerHTML = unique.length
+      ? unique.map(n => "<li>" + esc(n) + (n === aimName ? " (you)" : "") + "</li>").join("")
+      : '<li style="color:#888">Nobody here yet — just you.</li>';
+    if (count) count.textContent = unique.length;
+  }
+  async function aimConnect() {
+    if (!aimConfigured()) { aimSetStatus("Chat is being set up — check back soon."); return false; }
+    aimCache = [];
+    aimSeenIds = new Set();
+    try {
+      if (!aimClient) {
+        const cfg = window.BLISS_SUPABASE;
+        aimClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+      }
+      aimSetStatus("Connecting to the lobby…");
+      const { data, error } = await aimClient.from("messages")
+        .select("id,screen_name,body,client_id,created_at")
+        .order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      (data || []).reverse().forEach(row => aimAppendRow(row));
+      if (!aimChannel) {
+        aimChannel = aimClient.channel("aim-lobby")
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+            const row = payload.new;
+            if (!row || !byId("aim59-log")) return; // window closed — ignore
+            aimAppendRow(row);
+            if (row.screen_name !== aimName) playSound("logon"); // doorbell for others' messages
+          })
+          .on("presence", { event: "sync" }, aimRenderBuddies)
+          .on("presence", { event: "join" }, aimRenderBuddies)
+          .on("presence", { event: "leave" }, aimRenderBuddies);
+      }
+      const status = await aimChannel.subscribe();
+      if (status !== "SUBSCRIBED" && status !== "TIMED_OUT") throw new Error("Could not subscribe (" + status + ").");
+      await aimChannel.track({ screen_name: aimName });
+      aimRenderBuddies();
+      aimSetStatus("You're in the lobby — say hi! Messages are public to everyone here.");
+      return true;
+    } catch (e) {
+      aimSetStatus("Couldn't reach the chat server. Check the Supabase setup, then reopen AIM.");
+      return false;
+    }
+  }
+  function aimNewClientId() {
+    return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  async function aimSend() {
+    const input = byId("aim59-input");
+    if (!input || !aimClient || !aimName) return;
+    const raw = input.value.trim();
+    if (!raw) return;
+    let text = aimFilter(raw);
+    let body = aimWrapBody(text);
+    if (body.length > 500) { // DB column budget: trim the text, keep the markers
+      text = text.slice(0, Math.max(0, text.length - (body.length - 500)));
+      body = aimWrapBody(text);
+    }
+    const cid = aimNewClientId();
+    input.value = "";
+    aimAppendRow({ screen_name: aimName, body, client_id: cid, created_at: new Date().toISOString() }, true);
+    const { error } = await aimClient.from("messages").insert({ screen_name: aimName, body, client_id: cid });
+    if (error) {
+      aimSetStatus("That message didn't send — try again in a moment.");
+      aimCache = aimCache.filter(r => r.client_id !== cid);
+      aimRenderLog();
+    }
+  }
+  function aimBlockToggle() {
+    const others = [...new Set(aimCache.map(r => r.screen_name))].filter(n => n && n !== aimName);
+    const target = others[others.length - 1];
+    if (!target) { aimSetStatus("Nobody to block yet — the lobby is just you."); return; }
+    if (aimBlocked.has(target)) {
+      aimBlocked.delete(target);
+      aimSetStatus("Unblocked " + target + " — their messages are visible again.");
+    } else {
+      aimBlocked.add(target);
+      aimSetStatus("Blocked " + target + " — their messages are hidden. Click Block again to unblock.");
+    }
+    aimSaveBlocked();
+    aimRenderLog();
+    const b = byId("aim59-block");
+    if (b) b.classList.toggle("blocked", aimBlocked.has(target));
+  }
+
+  /* ---- AIM 5.9 Sign On window ---- */
+  function openAimSignon() {
+    const savedName = aimSavedName();
+    const savedNames = aimSavedNames();
+    openWindow({
+      id: "aim-signon", title: "Sign On", icon: I.aim, width: 360, height: 560,
+      html:
+        '<div class="aim59-signon">' +
+        '<div class="aim59-banner">' + I.aim + '<div class="aim59-banner-text">AOL Instant Messenger</div></div>' +
+        '<div class="aim59-field">' +
+        '<label for="aim59-name">' + AIM_KEY_SVG + ' ScreenName</label>' +
+        '<div class="aim59-combo">' +
+        '<input type="text" id="aim59-name" maxlength="24" autocomplete="off" placeholder="Pick a screen name" value="' + esc(savedName) + '">' +
+        '<button id="aim59-name-drop" aria-label="Recent screen names" title="Recent screen names">▾</button></div>' +
+        '<div class="aim59-namelist" id="aim59-namelist" hidden></div>' +
+        '<button class="aim59-link" id="aim59-getname">Get a Screen Name</button>' +
+        "</div>" +
+        '<div class="aim59-field">' +
+        '<label for="aim59-pass">Password</label>' +
+        '<input type="text" id="aim59-pass" value="saved - click here to change" disabled>' +
+        '<button class="aim59-link" id="aim59-forgot">Forgot Password?</button>' +
+        "</div>" +
+        '<div class="aim59-checks">' +
+        '<label><input type="checkbox" id="aim59-savepw"' + (aimSavePw() ? " checked" : "") + '> Save password</label>' +
+        '<label><input type="checkbox" id="aim59-autologin"' + (aimAutoLogin() ? " checked" : "") + '> Auto-login</label>' +
+        "</div>" +
+        '<p class="aim-note" id="aim59-note"></p>' +
+        '<div class="aim59-bottom">' +
+        '<button class="aim59-setup" id="aim59-setup">' + AIM_WRENCH_SVG + "<span>Setup</span></button>" +
+        '<div><button class="aim59-go" id="aim59-signon">' + I.aim + "<span>Sign On</span></button>" +
+        '<div class="aim59-version">Version: 5.9.3861</div></div>' +
+        "</div></div>",
+      onOpen(body) {
+        const configured = aimConfigured();
+        const note = body.querySelector("#aim59-note");
+        const signonBtn = body.querySelector("#aim59-signon");
+        const nameInput = body.querySelector("#aim59-name");
+        const say = (text, warn) => { note.textContent = text; note.classList.toggle("warn", !!warn); };
+        if (!configured) {
+          say("Chat is being set up — the lobby opens once Supabase is connected. Check back soon!", true);
+          signonBtn.disabled = true;
+          nameInput.disabled = true;
+          body.querySelector("#aim59-name-drop").disabled = true;
+        }
+        body.querySelector("#aim59-name-drop").addEventListener("click", () => {
+          const list = body.querySelector("#aim59-namelist");
+          if (!savedNames.length) { say("No recent screen names yet — type one above."); return; }
+          list.innerHTML = savedNames.map(n => '<button data-name="' + esc(n) + '">' + esc(n) + "</button>").join("");
+          list.hidden = !list.hidden;
+          list.querySelectorAll("[data-name]").forEach(b => b.addEventListener("click", () => {
+            nameInput.value = b.dataset.name;
+            list.hidden = true;
+            nameInput.focus();
+          }));
+        });
+        body.querySelector("#aim59-getname").addEventListener("click", e => {
+          e.preventDefault();
+          say("Screen names are free-form here — type any name above and hit Sign On. No account needed.");
+          nameInput.focus();
+        });
+        body.querySelector("#aim59-pass").closest(".aim59-field").addEventListener("click", () => say("No password needed — the arcade lobby is open to everyone."));
+        body.querySelector("#aim59-forgot").addEventListener("click", e => {
+          e.preventDefault();
+          say("Nothing to forget — there is no password in the arcade lobby.");
+        });
+        body.querySelector("#aim59-setup").addEventListener("click", () => say("No setup needed — the lobby connects automatically once Supabase is configured."));
+        const signOn = () => {
+          if (!configured) return;
+          const name = nameInput.value.trim().replace(/\s+/g, " ").slice(0, 24);
+          if (!/^[A-Za-z0-9 _-]{2,24}$/.test(name)) {
+            say("Pick a screen name, 2–24 letters, numbers, spaces or _ -", true);
+            nameInput.focus();
+            return;
+          }
+          try {
+            const savePw = body.querySelector("#aim59-savepw").checked;
+            localStorage.setItem(AIM_SAVE_KEY, savePw ? "1" : "0");
+            localStorage.setItem(AIM_AUTO_KEY, body.querySelector("#aim59-autologin").checked ? "1" : "0");
+            if (savePw) {
+              localStorage.setItem(AIM_NAME_KEY, name);
+              const names = [name].concat(aimSavedNames().filter(n => n !== name)).slice(0, 5);
+              localStorage.setItem(AIM_NAMES_KEY, JSON.stringify(names));
+            } else {
+              localStorage.removeItem(AIM_NAME_KEY);
+              localStorage.removeItem(AIM_NAMES_KEY);
+            }
+          } catch (e) {}
+          aimName = name;
+          playSound("logon");
+          closeWindow("aim-signon");
+          openAimChat();
+        };
+        signonBtn.addEventListener("click", signOn);
+        nameInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); signOn(); } });
+        if (savedName) {
+          nameInput.focus();
+          nameInput.setSelectionRange(nameInput.value.length, nameInput.value.length);
+        }
+      }
+    });
+  }
+
+  /* ---- AIM 5.9 Instant Message window (the lobby) ---- */
+  const AIM_MENUS = {
+    file: [["close", "Close"], ["signoff", "Sign Off"]],
+    edit: [["clear", "Clear View"]],
+    insert: [["smiley", "Smiley"], ["link", "Insert Link"]],
+    people: [["buddies", "Buddy List"]]
+  };
+  function openAimChat() {
+    openWindow({
+      id: "aim", title: AIM_ROOM + " - Instant Message", icon: I.aim, width: 680, height: 520,
+      html:
+        '<div class="aim59-im">' +
+        '<div class="aim59-menubar">' +
+        '<button class="mbtn" data-menu="file">File</button>' +
+        '<button class="mbtn" data-menu="edit">Edit</button>' +
+        '<button class="mbtn" data-menu="insert">Insert</button>' +
+        '<button class="mbtn" data-menu="people">People</button>' +
+        '<span class="aim59-warnlevel">' + esc(AIM_ROOM) + "'s Warning Level: 0%</span>" +
+        '<div class="aim59-drop" hidden></div>' +
+        "</div>" +
+        '<div class="aim59-body">' +
+        '<div class="aim59-main">' +
+        '<div class="aim59-log" id="aim59-log" aria-live="polite"></div>' +
+        '<div class="aim59-toolbar">' +
+        '<select id="aim59-font" aria-label="Font face"><option value="">Font</option>' +
+        AIM_FONTS.map(f => '<option value="' + f + '">' + f + "</option>").join("") + "</select>" +
+        '<select id="aim59-size" aria-label="Font size"><option value="">Size</option>' +
+        AIM_SIZES.map(s => '<option value="' + s + '">' + s + "</option>").join("") + "</select>" +
+        '<button class="aim59-tbtn" data-fmt="b" title="Bold"><b>B</b></button>' +
+        '<button class="aim59-tbtn" data-fmt="i" title="Italic"><i>I</i></button>' +
+        '<button class="aim59-tbtn" data-fmt="u" title="Underline"><u>U</u></button>' +
+        '<span class="aim59-tsep"></span>' +
+        '<input type="color" id="aim59-color" value="#000000" title="Text color" aria-label="Text color">' +
+        '<button class="aim59-tbtn" id="aim59-smiley-btn" title="Insert smiley">😊</button>' +
+        '<button class="aim59-tbtn" id="aim59-link-btn" title="Insert link">🔗</button>' +
+        "</div>" +
+        '<textarea class="aim59-input" id="aim59-input" maxlength="500" placeholder="Type a message…"></textarea>' +
+        '<div class="aim59-palette" id="aim59-palette" hidden>' +
+        AIM_SMILEYS.map(([txt, emoji]) => '<button data-smiley="' + esc(txt) + '" title="' + esc(txt) + '">' + emoji + "</button>").join("") +
+        "</div>" +
+        '<div class="aim59-iconrow">' +
+        '<button class="aim59-ibtn" id="aim59-warn">' + I.ut + "<span>Warn</span></button>" +
+        '<button class="aim59-ibtn" id="aim59-block">' + AIM_BLOCK_SVG + "<span>Block</span></button>" +
+        '<button class="aim59-ibtn" id="aim59-expr">' + AIM_SMILEY_SVG + "<span>Expressions</span></button>" +
+        '<button class="aim59-ibtn" id="aim59-games">' + AIM_DICE_SVG + "<span>Games</span></button>" +
+        '<button class="aim59-ibtn" id="aim59-talk">' + AIM_TALK_SVG + "<span>Talk</span></button>" +
+        "</div>" +
+        '<p class="aim59-status" id="aim59-status"></p>' +
+        "</div>" +
+        '<aside class="aim59-buddies"><h4>Buddy List — Online (<span id="aim59-count">0</span>)</h4>' +
+        '<ul id="aim59-buddy-list"></ul>' +
+        '<p class="aim-note">Lobby: ' + esc(AIM_ROOM) + "</p></aside>" +
+        "</div></div>",
+      onOpen(body) {
+        const input = body.querySelector("#aim59-input");
+        const palette = body.querySelector("#aim59-palette");
+        const drop = body.querySelector(".aim59-drop");
+        const togglePalette = (show) => { palette.hidden = show !== undefined ? !show : !palette.hidden; };
+        // Menu bar dropdowns
+        body.querySelectorAll("[data-menu]").forEach(btn => btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const menu = btn.dataset.menu;
+          if (drop.dataset.for === menu && !drop.hidden) { drop.hidden = true; return; }
+          drop.dataset.for = menu;
+          drop.innerHTML = AIM_MENUS[menu].map(([act, label]) => '<button data-act="' + act + '">' + esc(label) + "</button>").join("");
+          drop.style.left = btn.offsetLeft + "px";
+          drop.hidden = false;
+        }));
+        drop.addEventListener("click", e => {
+          const item = e.target.closest("[data-act]");
+          if (!item) return;
+          drop.hidden = true;
+          ({ close: () => closeWindow("aim"),
+             signoff: () => { aimName = null; closeWindow("aim"); openAimSignon(); },
+             clear: () => { aimCache = []; aimSeenIds = new Set(); aimRenderLog(); aimSetStatus("View cleared — messages are still on the server."); },
+             smiley: () => togglePalette(true),
+             link: () => { input.value += "https://"; input.focus(); },
+             buddies: () => { body.querySelector(".aim59-buddies").style.display = body.querySelector(".aim59-buddies").style.display === "none" ? "" : "none"; }
+          })[item.dataset.act]();
+        });
+        const docHandler = (e) => {
+          if (!document.body.contains(drop)) { document.removeEventListener("pointerdown", docHandler); return; }
+          if (!e.target.closest(".aim59-menubar")) drop.hidden = true;
+        };
+        document.addEventListener("pointerdown", docHandler);
+        // Formatting toolbar (live: wraps outgoing messages in markers)
+        body.querySelectorAll("[data-fmt]").forEach(btn => btn.addEventListener("click", () => {
+          const k = btn.dataset.fmt;
+          aimFmt[k] = !aimFmt[k];
+          btn.classList.toggle("active", aimFmt[k]);
+          input.focus();
+        }));
+        body.querySelector("#aim59-font").addEventListener("change", e => { aimFmt.font = e.target.value; input.focus(); });
+        body.querySelector("#aim59-size").addEventListener("change", e => { aimFmt.size = e.target.value; input.focus(); });
+        body.querySelector("#aim59-color").addEventListener("input", e => { aimFmt.color = e.target.value; });
+        body.querySelector("#aim59-smiley-btn").addEventListener("click", () => togglePalette());
+        body.querySelector("#aim59-link-btn").addEventListener("click", () => { input.value += "https://"; input.focus(); });
+        palette.querySelectorAll("[data-smiley]").forEach(b => b.addEventListener("click", () => {
+          input.value += b.dataset.smiley;
+          input.focus();
+        }));
+        // Send: Enter sends, Shift+Enter makes a new line
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); aimSend(); }
+        });
+        // Bottom icon row: Warn/Block live (minimal), Expressions/Games/Talk as noted
+        body.querySelector("#aim59-warn").addEventListener("click", () => aimSetStatus("Warnings are turned off in the Bliss Arcade lobby — everyone stays at 0%."));
+        body.querySelector("#aim59-block").addEventListener("click", aimBlockToggle);
+        body.querySelector("#aim59-expr").addEventListener("click", () => togglePalette());
+        body.querySelector("#aim59-games").addEventListener("click", () => openMyGames("All Games"));
+        body.querySelector("#aim59-talk").addEventListener("click", () => aimSetStatus("Voice Talk isn't available in the arcade lobby — type it instead!"));
+        aimConnect().then(ok => { if (ok) input.focus(); });
+      }
+    });
+  }
+
+  /* ---- AIM entry point ---- */
+  function openAim() {
+    if (windows.has("aim")) { openAimChat(); return; } // focuses the open IM window
+    if (aimName && aimConfigured()) { openAimChat(); return; }
+    const saved = aimSavedName();
+    if (saved && aimAutoLogin() && aimConfigured()) { aimName = saved; openAimChat(); return; }
+    openAimSignon();
+  }
+
+
   /* ---------------- Start menu ---------------- */
   let lastSearchEmpty = false; // error sound only on the first empty search result
   function gameMenuRow(g) {
@@ -677,7 +1111,9 @@
         '<span class="m-title">' + esc(cat) + '</span><span class="m-arrow">▶</span></button>' +
         '<div class="prog-submenu">' + sub + "</div></div>";
     });
-    html += '<div class="menu-sep"></div><div class="prog-caption">ACCESSORIES</div>' +
+    html += '<div class="menu-sep"></div><div class="prog-caption">INTERNET</div>' +
+      '<button class="menu-item" data-prog="aim">' + I.aim + '<span class="m-title">AIM</span></button>' +
+      '<div class="menu-sep"></div><div class="prog-caption">ACCESSORIES</div>' +
       '<button class="menu-item" data-prog="xptour">' + I.tour + '<span class="m-title">Windows XP Tour</span></button>' +
       '<button class="menu-item" data-prog="mygames">' + I.gamesfolder + '<span class="m-title">My Games window</span></button>' +
       '<button class="menu-item" data-prog="computer">' + I.computer + '<span class="m-title">My Computer</span></button>' +
@@ -689,7 +1125,7 @@
     panel.querySelectorAll("[data-launch]").forEach(b => b.addEventListener("click", () => launchGame(gameById(b.dataset.launch))));
     panel.querySelectorAll("[data-prog]").forEach(b => b.addEventListener("click", () => {
       closeStart(); playSound("click");
-      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp, xptour: openXpTour, awesome: openAwesome })[b.dataset.prog]();
+      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp, xptour: openXpTour, awesome: openAwesome, aim: openAim })[b.dataset.prog]();
     }));
     panel.querySelectorAll(".prog-folder").forEach(folder => {
       const btn = folder.querySelector(".menu-item");

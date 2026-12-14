@@ -488,3 +488,77 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
   .boot-bl { left: 14px; }
   .boot-br { right: 14px; }
 }
+
+/* ---- AIM 5.9 (classic AOL look, original art) ---- */
+.aim59-banner {
+  background: linear-gradient(180deg,#0a5ec2,#0046a0); border: 1px solid #003d80;
+  border-radius: 4px; padding: 14px 10px 10px; text-align: center; color: #fff;
+}
+.aim59-banner svg { width: 110px; height: 110px; }
+.aim59-banner-text { font-size: 20px; font-weight: bold; font-style: italic; margin-top: 4px; text-shadow: 1px 1px 2px rgba(0,0,0,.5); }
+.aim59-signon { padding: 2px; }
+.aim59-field { margin: 10px 0; }
+.aim59-field > label { font-weight: bold; display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+.aim59-key { width: 18px; height: 18px; }
+.aim59-combo { display: flex; }
+.aim59-combo input[type="text"] { flex: 1; min-width: 0; padding: 4px 7px; font-family: inherit; font-size: 13px; border: 1px solid #7f7f7f; }
+.aim59-combo button { width: 26px; flex: none; border: 1px solid #7f7f7f; border-left: none; background: linear-gradient(180deg,#fdfdfd,#d4d0c8); font-size: 11px; }
+.aim59-namelist { border: 1px solid #7f7f7f; border-top: none; background: #fff; }
+.aim59-namelist button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 7px; font-size: 13px; }
+.aim59-namelist button:hover { background: #316ac5; color: #fff; }
+.aim59-link { color: #0046c8; text-decoration: underline; background: none; border: none; padding: 0; font-size: 12px; cursor: pointer; }
+.aim59-pass { width: 100%; padding: 4px 7px; font-family: inherit; font-size: 13px; border: 1px solid #7f7f7f; background: #f0f0f0; color: #666; }
+.aim59-checks { display: flex; gap: 18px; margin: 10px 0; font-size: 12px; }
+.aim59-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
+.aim59-setup { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; font-size: 12px; color: #111; padding: 4px 8px; border-radius: 4px; }
+.aim59-setup:hover { background: #dcedfc; }
+.aim59-setup svg { width: 30px; height: 30px; }
+.aim59-go { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; padding: 6px 14px; border: 1px solid #7f7f7f; border-radius: 3px; background: linear-gradient(180deg,#fdfdfd,#ece9d8 45%,#ddd8c4); }
+.aim59-go:hover { box-shadow: inset 0 0 4px #ffc73c; }
+.aim59-go:disabled { opacity: .55; cursor: default; }
+.aim59-go svg { width: 26px; height: 26px; }
+.aim59-version { font-size: 11px; color: #666; text-align: right; margin-top: 3px; }
+
+.aim59-im { display: flex; flex-direction: column; height: 100%; }
+.aim59-menubar { display: flex; align-items: center; gap: 2px; background: #ece9d8; border-bottom: 1px solid #d4d0c8; padding: 2px 4px; font-size: 12px; position: relative; flex: none; }
+.aim59-menubar .mbtn { background: none; border: none; padding: 3px 8px; font-size: 12px; border-radius: 3px; }
+.aim59-menubar .mbtn:hover { background: #316ac5; color: #fff; }
+.aim59-warnlevel { margin-left: auto; color: #666; font-size: 11px; white-space: nowrap; }
+.aim59-drop { position: absolute; top: 100%; background: #fff; border: 1px solid #7f7f7f; box-shadow: 2px 2px 8px rgba(0,0,0,.3); z-index: 5; min-width: 150px; padding: 2px; }
+.aim59-drop button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 8px; font-size: 12px; }
+.aim59-drop button:hover { background: #316ac5; color: #fff; }
+.aim59-body { display: flex; flex: 1; min-height: 0; gap: 6px; margin-top: 6px; }
+.aim59-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.aim59-log { flex: 1; min-height: 120px; overflow-y: auto; background: #fff; border: 1px solid #7f9db9; padding: 8px; font-size: 13px; line-height: 1.5; }
+.aim59-log a { color: #0046c8; }
+.aim59-msg { margin-bottom: 4px; overflow-wrap: break-word; }
+.aim59-msg .aim-time { color: #999; font-size: 11px; }
+.aim59-msg .aim-who { font-weight: bold; }
+.aim59-msg.own .aim-who { color: #f00; }
+.aim59-msg:not(.own) .aim-who { color: #00f; }
+.aim59-msg.temp { opacity: .55; }
+.aim59-toolbar { display: flex; align-items: center; gap: 2px; background: #ece9d8; border: 1px solid #d4d0c8; border-top: none; padding: 3px 4px; flex-wrap: wrap; flex: none; }
+.aim59-toolbar select { font-family: inherit; font-size: 12px; max-width: 130px; }
+.aim59-toolbar input[type="color"] { width: 28px; height: 22px; padding: 0; border: 1px solid #7f7f7f; background: #fff; }
+.aim59-tbtn { min-width: 24px; height: 22px; border: 1px solid transparent; background: none; font-size: 13px; border-radius: 2px; padding: 0 4px; }
+.aim59-tbtn:hover { border-color: #99c9f5; background: #dcedfc; }
+.aim59-tbtn.active { background: #316ac5; color: #fff; }
+.aim59-tsep { width: 1px; height: 18px; background: #b0aca0; margin: 0 4px; flex: none; }
+.aim59-input { width: 100%; height: 64px; resize: none; border: 1px solid #7f9db9; border-top: none; padding: 6px; font-family: inherit; font-size: 13px; flex: none; }
+.aim59-palette { display: flex; gap: 4px; flex-wrap: wrap; background: #fff; border: 1px solid #7f9db9; border-top: none; padding: 4px; flex: none; }
+.aim59-palette button { background: none; border: 1px solid transparent; font-size: 16px; padding: 2px 6px; border-radius: 3px; }
+.aim59-palette button:hover { background: #dcedfc; border-color: #99c9f5; }
+.aim59-iconrow { display: flex; justify-content: space-around; background: #ece9d8; border: 1px solid #d4d0c8; border-top: none; padding: 5px 2px 2px; flex: none; }
+.aim59-ibtn { display: flex; flex-direction: column; align-items: center; gap: 1px; background: none; border: none; font-size: 11px; color: #222; padding: 3px 8px; border-radius: 4px; }
+.aim59-ibtn:hover { background: #dcedfc; }
+.aim59-ibtn svg { width: 26px; height: 26px; }
+.aim59-ibtn.blocked { color: #a33; }
+.aim59-buddies { width: 140px; flex: none; background: #fff; border: 1px solid #7f9db9; padding: 6px; overflow-y: auto; font-size: 12px; }
+.aim59-buddies h4 { margin: 0 0 6px; color: #0046c8; font-size: 12px; }
+.aim59-buddies ul { list-style: none; margin: 0; padding: 0; }
+.aim59-buddies li { padding: 2px 0; overflow-wrap: break-word; }
+.aim59-buddies li::before { content: "● "; color: #3c873c; font-size: 9px; }
+.aim59-status { color: #666; font-size: 12px; margin: 6px 0 0; min-height: 1.2em; flex: none; }
+@media (max-width: 700px) {
+  .aim59-buddies { display: none; }
+}
