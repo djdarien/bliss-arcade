@@ -1,5 +1,13 @@
 # Bliss Arcade — QA report
 
+## Update — Dec 15, 2026, ~10:25 AM ET: real AOL running-man icon
+
+- **The icon:** the hand-drawn SVG running man is replaced with the real AOL logo from the photo Darien supplied (410×410 JPG). Converted to a transparent PNG (white background removed with a soft alpha edge, the ™ in the corner painted out, colors snapped to the logo's yellow #FFDF00 and black, trimmed and sized to 234×256).
+- **How it ships:** the PNG is inlined in `js/app.js` as a base64 data URI (~30KB) because the GitHub snapshot push cannot carry binary files. The master file is kept at `assets/aim-running-man.png` in the working copy (not pushed — binary files go through the web UI, like the WAVs). If that file is ever uploaded to the repo, the icon can switch to `src="assets/aim-running-man.png"`.
+- **Where it shows:** desktop AIM icon, Start menu All Programs → AIM row, AIM Sign On banner (110px) and Sign On button, AIM window titlebar and taskbar button — all sized by new `img.aim-img` CSS rules matching the old SVG sizes per context. Verified on blue and light backgrounds: no white fringe, readable down to desktop-icon size.
+- **Checks:** `node --check` passes; data URI in `app.js` decodes to a valid 234×256 RGBA PNG; jsdom test — desktop AIM icon is an `<img>` with a data-URI src, no hand-drawn SVG remains, banner / Sign On button / titlebar / task button / Programs-panel row all carry the image.
+- Live-browser verification of this deploy to follow.
+
 ## Update — Dec 15, 2026, ~10:00 AM ET: click-only Start menu flyouts + taskbar full screen button
 
 - **Start menu hover fix:** the All Programs flyout and the game-category submenus used to open on `mouseenter` (fine-pointer only), so they kept popping open by accident while moving across the Start menu. Both hover handlers are removed — the Start menu itself was already click-only. All Programs and each category now open/close on click only (second click closes).
