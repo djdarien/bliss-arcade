@@ -562,3 +562,63 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 @media (max-width: 700px) {
   .aim59-buddies { display: none; }
 }
+
+/* ---- Donate / XP extras (Dec 15, 2026) ---- */
+.donate-box { border: 1px solid #d0cbbd; border-radius: 4px; padding: 10px 12px; background: #fffbe8; }
+
+/* Calculator */
+.calc-display {
+  background: #fff; border: 1px solid #7f7f7f; border-radius: 3px;
+  padding: 8px 10px; text-align: right; font-size: 22px; font-family: "Consolas","Courier New",monospace;
+  overflow: hidden; white-space: nowrap;
+}
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.calc-btn {
+  padding: 10px 0; font-size: 15px; border-radius: 3px; color: #111;
+  border: 1px solid #7f7f7f; background: linear-gradient(180deg,#fdfdfd,#ece9d8 45%,#ddd8c4);
+}
+.calc-btn:hover { box-shadow: inset 0 0 4px #ffc73c; }
+
+/* Minesweeper */
+.ms-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ms-counter {
+  background: #000; color: #f00; font-family: "Consolas","Courier New",monospace;
+  font-size: 20px; font-weight: bold; padding: 2px 8px; border-radius: 3px; letter-spacing: 2px;
+}
+.ms-face { font-size: 26px; background: linear-gradient(180deg,#fdfdfd,#ddd8c4); border: 1px solid #7f7f7f; border-radius: 4px; padding: 2px 10px; }
+.ms-face:hover { box-shadow: inset 0 0 4px #ffc73c; }
+.ms-grid { display: grid; grid-template-columns: repeat(9, 30px); gap: 0; justify-content: center; margin: 6px auto; }
+.ms-cell {
+  width: 30px; height: 30px; padding: 0; font-size: 15px; font-weight: bold; line-height: 1;
+  border: 1px solid #7f7f7f; background: linear-gradient(180deg,#fdfdfd,#d4d0c8);
+}
+.ms-cell:hover { background: #dcedfc; }
+.ms-cell.open { background: #ece9d8; border-color: #c9c4b4; cursor: default; }
+.ms-cell.boom { background: #e63946; }
+.ms-cell[data-n="1"] { color: #00f; } .ms-cell[data-n="2"] { color: #080; }
+.ms-cell[data-n="3"] { color: #f00; } .ms-cell[data-n="4"] { color: #008; }
+.ms-cell[data-n="5"] { color: #800; } .ms-cell[data-n="6"] { color: #088; }
+.ms-cell[data-n="7"] { color: #000; } .ms-cell[data-n="8"] { color: #888; }
+
+/* Date/Time calendar */
+.cal-table { border-collapse: collapse; width: 100%; background: #fff; }
+.cal-table th, .cal-table td { border: 1px solid #d4d0c8; padding: 7px 4px; text-align: center; font-size: 13px; }
+.cal-table th { background: #ece9d8; color: #0046c8; }
+.cal-table td.today { background: #316ac5; color: #fff; font-weight: bold; }
+
+/* Desktop right-click menu */
+.ctx-menu {
+  position: fixed; z-index: 4000; width: 210px; background: #fff;
+  border: 1px solid var(--border, #0831d9); border-radius: 4px;
+  box-shadow: 3px 3px 12px rgba(0,0,0,.4); padding: 4px;
+}
+.ctx-item {
+  display: block; width: 100%; text-align: left; background: none; border: none;
+  padding: 6px 10px; font-size: 13px; border-radius: 3px; color: #111;
+}
+.ctx-item:hover { background: #316ac5; color: #fff; }
+.ctx-sep { height: 1px; background: #d4d0c8; margin: 4px 2px; }
+@media (max-width: 700px) {
+  .ms-grid { grid-template-columns: repeat(9, 1fr); }
+  .ms-cell { width: 100%; height: 34px; }
+}

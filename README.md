@@ -4,7 +4,7 @@ A Windows XP-style retro portal for browser ports of the classic games Dad and I
 
 Every visit starts with the XP boot screen — click or press any key to skip it.
 
-## The games (13)
+## The games (16)
 
 ### Shooters
 - **Medal of Honor: Allied Assault** (2002) — WWII multiplayer shooter, the Omaha Beach classic. [playmohaa.com](https://playmohaa.com/)
@@ -23,13 +23,23 @@ Every visit starts with the XP boot screen — click or press any key to skip it
 - **Motocross Madness 2** (2000) — Baja, Supercross & stunts. [openmcm2](https://crspytopgn.github.io/openmcm2/play/)
 - **Need for Speed: Underground 2** (2004) — Experimental PS2 web port, best in Chrome/Edge.² [nfsunderground2.site](https://nfsunderground2.site/)
 
+### MMO
+- **World of Warcraft: Wrath of the Lich King** (2008) — Northrend awaits, hero. [menethil.stream](https://menethil.stream/play/?lang=enUS)
+- **Classic WoW** (2004) — Vanilla World of Warcraft in the browser. [play.keldurn.com](https://play.keldurn.com/login)
+- **DOOM Classic Multiplayer** (1993) — The 1993 classic, multiplayer in your browser. [silentspacemarine.com](https://silentspacemarine.com/)
+
 ¹ GoldenEye ships the engine only — you supply your own ROM file in the browser.
 ² Experimental PS2 web port — best in a current Chrome/Edge with WebGPU. CS2GO is a fan-made Three.js port and works best in a Chromium browser.
 
 ## Features
 
 - **Boot screen** — XP-style startup, skippable with a click, tap, or any key
-- **Desktop** — shortcuts for all 13 games plus My Computer, My Documents, My Games, Recycle Bin, Control Panel, Help
+- **Desktop** — shortcuts for all 16 games plus My Computer, My Documents, My Games, Recycle Bin, Control Panel, Help, AIM and Support Bliss Arcade (PayPal)
+- **Start menu** — pinned favorites, recently played, live game search, All Programs flyout, Run… and Support Bliss Arcade
+- **AIM 5.9 lobby chat** — sign on with a screen name and chat live with everyone on the site (Supabase Realtime, with a REST polling fallback if live updates can't connect)
+- **Minesweeper, Calculator, Run dialog, Date/Time calendar** — built-in XP apps, plus Show Desktop in Quick Launch and a right-click desktop menu (Refresh, Arrange Icons, Properties)
+- **Welcome window** — the story of growing up on XP, shown on first visit (Help and Support any time after)
+- **Donate** — a PayPal link (paypal.me/djdarien) on the desktop, in the Start menu and in the Help window
 - **Start menu** — pinned favorites, recently played, live game search, All Programs flyout
 - **XP windows** — drag, minimize, maximize, close, with taskbar buttons
 - **Control Panel settings** — 12 wallpapers, 3 Luna color schemes, your name/avatar, sound, 24-hour clock, large text, boot screen on/off. Saved per device.
@@ -112,7 +122,8 @@ QA.md                       Test report from the QA pass
 
 - **Old version showing after a push?** Hard-refresh (Ctrl+F5). Pages can take a minute to redeploy.
 - **A game page is down or moved?** The games live on their own fan-run sites; check the link in `js/games.js` and update the URL if it moved.
-- **No sound?** Sounds are synthesized (no copyrighted XP audio) and only play after your first click/keypress. Check the sound toggle in the tray and Control Panel.
+- **No sound?** Real Windows XP sounds live in `assets/sounds/` and only play after your first click/keypress. Check the sound toggle in the tray and Control Panel.
+- **AIM chat says it can't connect?** Sending uses plain REST, so messages still go through; live updates use Supabase Realtime and fall back to checking every 5 seconds if the live socket can't attach. If it never connects, check `js/supabase-config.js` and that `supabase-setup.sql` has been run once in the Supabase dashboard.
 - **Settings didn't sync to my other computer?** Settings, favorites, recents and notes are per-device (localStorage) by design.
 
 ## Credits & disclaimer

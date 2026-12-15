@@ -1,5 +1,37 @@
 # Bliss Arcade — QA report
 
+## Update — Dec 15, 2026, ~9:30 AM ET: AIM/Supabase fix, PayPal donate, new welcome, Minesweeper + Calculator + Run + Date/Time + right-click menu
+
+### The chat bug — root cause found and fixed
+- **Symptom:** AIM sign-on always ended on "Couldn't reach the chat server. Check the Supabase setup, then reopen AIM."
+- **The Supabase backend was never broken.** REST select on `messages` returned HTTP 200 with the 3 real Dec 14 messages (`dj`, `Testuser`), so the project, the table, RLS and the anon key all work.
+- **Root cause (client bug in `js/app.js`, `aimConnect`):** `RealtimeChannel.subscribe()` takes a *callback* that receives `"SUBSCRIBED"` / `"TIMED_OUT"` / `"CHANNEL_ERROR"` — it does **not** return the status. The old code did `const status = await aimChannel.subscribe()`, which awaited the Phoenix join Push object (`[object Object]`), so the `status !== "SUBSCRIBED"` check threw on every single sign-on. Reproduced exactly in Node against the live project with `@supabase/supabase-js@2.120.0`: old pattern returns an object, never `"SUBSCRIBED"`.
+- **Fix:** subscribe through the callback, wrapped in a Promise with a 15s timeout; presence `track()` only runs after a real `SUBSCRIBED`. A fresh channel is created on every connect (a stale/errored channel never re-subscribes cleanly) and closing the AIM window now unsubscribes it (`onClose` support added to the window manager), so presence/buddy list no longer goes stale.
+- **Resilience added:** if Realtime still doesn't attach, the lobby no longer fails — it falls back to fetching new messages over plain REST every 5 seconds, and sending always used REST anyway, so chat works in either mode. The status line says which mode it's in, and includes the real error text instead of the generic "check the Supabase setup". The sign-on note now also distinguishes "chat library didn't load" (CDN unreachable) from "being set up".
+- **VM caveat:** WebSocket connections fail from this VM for *every* host (even echo.websocket.org returns 1006), so Realtime subscribe could only be verified to `CHANNEL_ERROR (transport failure)` here — that is a VM egress limit, not a Supabase problem. Live-browser verification on the deployed site is the real check for the Realtime path; the polling fallback covers the case where it can't attach.
+
+### Donate (PayPal)
+- PayPal link https://www.paypal.com/paypalme/djdarien verified HTTP 200. Wired in three places, all opening in a new tab: a "Support Bliss Arcade" desktop icon, a Start menu (right column) item, and a "Keep the arcade running" section with a Donate button in the Help/welcome window.
+
+### Welcome message rewritten
+- The first-visit Help window now opens with Darien's words: he grew up on Windows XP, it's still his favorite Microsoft OS, its stability and the revolution of amazing games from that time was historical — "let's revisit the nostalgia together", and for younger / first-time visitors, a welcome to learn and experience a little of what he got to experience.
+
+### New XP features
+- **Minesweeper** (Start → All Programs → Windows Games): 9×9, 10 mines, first click always safe, right-click flags, flood-fill, mine counter, timer, smiley reset, win/lose states.
+- **Calculator** (All Programs → Accessories): standard four-function calculator, C/CE/backspace, ±, decimals.
+- **Run…** (Start menu right column): type `calc`, `minesweeper`, `aim`, `notepad`, `help`, `tour`, `awesome`, `donate`, a game name, or a full `https://` URL.
+- **Date and Time** (click the tray clock): current-month calendar with today highlighted.
+- **Show Desktop** (Quick Launch): minimizes every open window.
+- **Desktop right-click menu:** Refresh, Arrange Icons By Name (toggle), Properties, About Bliss Arcade, Support Bliss Arcade — only on the bare desktop, never over icons/windows.
+
+### QA checks run for this update
+- `node --check` passes on `js/app.js`, `js/games.js`, `js/supabase-config.js`.
+- Served locally (`python3 -m http.server`): `/`, `css/xp.css`, `js/app.js`, `js/supabase-config.js` all HTTP 200.
+- jsdom smoke test (scripts injected, Audio/matchMedia stubbed): 24 desktop icons (8 system + 16 games), donate icon present, 4 Quick Launch buttons, welcome text present, PayPal href correct, Start menu + All Programs open, Minesweeper renders 81 cells and a first click opens 37 (flood fill works), Calculator 7+8=15 and 9×9=81, Run dialog opens and `minesweeper` launches it, Date/Time window shows today highlighted, right-click menu shows 5 items, AIM sign-on correctly reports the missing chat library in the harness. No JS errors.
+- Static sweep: every game icon has a matching SVG (35 icons), every `data-prog` button has a handler, every new CSS class exists, every `byId` target exists in `index.html`, no duplicate ids.
+- External links: 15 of 16 game URLs HTTP 200, plus the XP Tour and PayPal links 200. **play-cs.com returns 503 from this VM's checks** (it was 200 on Dec 13) — search results crawled 1 day ago show the site live with 1,132 players online, so this reads as bot protection on automated checks, not a dead site. Link left as-is; re-check in a real browser.
+- README updated: 16 games (was 13), MMO section added, new features listed, sounds note corrected (real XP WAVs, not synthesized).
+
 ## Update — Dec 13, 2026, ~5:30 PM ET: "Awesome" Easter egg + embedded Windows XP Tour
 
 - **Awesome Easter egg:** Start → All Programs → EASTER EGGS → **Awesome**. Opens a

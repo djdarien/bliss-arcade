@@ -33,8 +33,20 @@
     allprograms: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="#2b3a55"/><circle cx="16" cy="24" r="3" fill="#6ee7ff"/><circle cx="26" cy="28" r="2.4" fill="#ff8a7a"/><circle cx="32" cy="20" r="2.4" fill="#ffd166"/><rect x="12" y="15" width="12" height="3" rx="1.5" fill="#8fb7e8"/></svg>',
     awesome: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12 13 2-9.5 9 2.5 13-12-6.5L12 40l2.5-13L5 17l13-2z" fill="#f2b705" stroke="#b97e02" stroke-width="2"/><circle cx="20" cy="22" r="1.8" fill="#7a4a00"/><circle cx="28" cy="22" r="1.8" fill="#7a4a00"/><path d="M19 28c2 2 8 2 10 0" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round"/></svg>',
     tour: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="27" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="9" y="11" width="30" height="21" rx="2" fill="#2b6cb0"/><path d="M20 15l12 6-12 6z" fill="#fff"/><rect x="18" y="37" width="12" height="4" fill="#9aa7ba"/><rect x="12" y="41" width="24" height="3" rx="1.5" fill="#7d8aa0"/></svg>',
-    aim: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#000" stroke-width="10"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g><g stroke="#ffdf00" stroke-width="6.5"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g></g><circle cx="61" cy="21" r="11" fill="#ffdf00" stroke="#000" stroke-width="3"/></svg>'
+    aim: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#000" stroke-width="10"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g><g stroke="#ffdf00" stroke-width="6.5"><path d="M56 34L49 58"/><path d="M54 40L74 34"/><path d="M54 40L38 52"/><path d="M49 58L68 68 64 84"/><path d="M49 58L34 72 21 68"/></g></g><circle cx="61" cy="21" r="11" fill="#ffdf00" stroke="#000" stroke-width="3"/></svg>',
+    donate: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S6 30 6 17a8.5 8.5 0 0 1 15-5.4A8.5 8.5 0 0 1 27 6.5 8.5 8.5 0 0 1 42 17c0 13-18 25-18 25z" fill="#e63946" stroke="#8f1d1d" stroke-width="2"/><text x="24" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff" font-family="Tahoma,sans-serif">$</text></svg>',
+    calc: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="#2b3a55" stroke="#111" stroke-width="2"/><rect x="11" y="9" width="26" height="9" rx="2" fill="#bfe3ff"/><g fill="#dfe9f7"><rect x="11" y="22" width="7" height="6" rx="1"/><rect x="20" y="22" width="7" height="6" rx="1"/><rect x="29" y="22" width="8" height="6" rx="1"/><rect x="11" y="31" width="7" height="6" rx="1"/><rect x="20" y="31" width="7" height="6" rx="1"/><rect x="29" y="31" width="8" height="6" rx="1"/></g></svg>',
+    run: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="8" y="11" width="32" height="20" rx="2" fill="#2b6cb0"/><path d="M14 26h14M24 20l7 6-7 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="38" width="18" height="4" rx="2" fill="#9aa7ba"/></svg>',
+    calendar: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="3" fill="#fff" stroke="#7d8aa0" stroke-width="2"/><rect x="6" y="9" width="36" height="9" rx="3" fill="#d34a2e"/><path d="M14 5v8M34 5v8" stroke="#7d8aa0" stroke-width="3" stroke-linecap="round"/><g fill="#2b6cb0"><rect x="11" y="23" width="5" height="5"/><rect x="19" y="23" width="5" height="5"/><rect x="27" y="23" width="5" height="5"/><rect x="11" y="31" width="5" height="5"/><rect x="19" y="31" width="5" height="5"/></g></svg>',
+    mine: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="29" r="14" fill="#2b2b2b" stroke="#111" stroke-width="2"/><ellipse cx="16" cy="23" rx="5" ry="3" fill="#8a97a8" transform="rotate(-25 16 23)"/><rect x="27" y="13" width="7" height="6" rx="1.5" fill="#7d5a2e"/><path d="M31 14c2-6 7-9 11-8" fill="none" stroke="#c98a4b" stroke-width="2.6"/><path d="M43 3l1.6 3.4L48 8l-3.4 1.6L43 13l-1.6-3.4L38 8l3.4-1.6z" fill="#ffd94d"/></svg>'
   };
+  const DONATE_URL = "https://www.paypal.com/paypalme/djdarien";
+  function openDonate() {
+    playSound("click");
+    const a = document.createElement("a");
+    a.href = DONATE_URL; a.target = "_blank"; a.rel = "noopener noreferrer";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
   const gameIcon = g => I[g.icon] || I.target;
   const byId = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -159,14 +171,17 @@
     ["recycle", "Recycle Bin", I.recycle, () => openRecycle()],
     ["control", "Control Panel", I.gear, () => openSettings()],
     ["help", "Help and Support", I.help, () => openHelp()],
-    ["aim", "AIM", I.aim, () => openAim()]
+    ["aim", "AIM", I.aim, () => openAim()],
+    ["donate", "Support Bliss Arcade", I.donate, () => openDonate()]
   ];
+  let desktopSorted = false;
   function renderDesktop() {
     const wrap = byId("desktop-icons");
     wrap.innerHTML = "";
     SYSTEM_ICONS.forEach(([id, label, icon, action]) => wrap.appendChild(iconButton(id, label, icon, action)));
     const sep = document.createElement("div"); sep.className = "desktop-sep"; wrap.appendChild(sep);
-    GAMES.forEach(g => wrap.appendChild(iconButton("game-" + g.id, g.short, gameIcon(g), () => launchGame(g))));
+    const desktopGames = desktopSorted ? [...GAMES].sort((a, b) => a.short.localeCompare(b.short)) : GAMES;
+    desktopGames.forEach(g => wrap.appendChild(iconButton("game-" + g.id, g.short, gameIcon(g), () => launchGame(g))));
     wrap.querySelectorAll(".desktop-icon").forEach(btn => {
       btn.addEventListener("click", () => {
         wrap.querySelectorAll(".desktop-icon").forEach(b => b.classList.remove("selected"));
@@ -186,7 +201,8 @@
     const ql = byId("quick-launch");
     [["My Games", I.gamesfolder, () => openMyGames("All Games")],
      ["Control Panel", I.gear, () => openSettings()],
-     ["Help", I.help, () => openHelp()]].forEach(([label, icon, action]) => {
+     ["Help", I.help, () => openHelp()],
+     ["Show Desktop", I.computer, () => minimizeAllWindows()]].forEach(([label, icon, action]) => {
       const b = document.createElement("button");
       b.className = "ql-btn"; b.title = label; b.setAttribute("aria-label", label);
       b.innerHTML = icon; b.addEventListener("click", () => { playSound("click"); action(); });
@@ -252,7 +268,7 @@
     });
     byId("task-buttons").appendChild(taskBtn);
 
-    const win = { el, taskBtn, minimized: false, maximized: false };
+    const win = { el, taskBtn, minimized: false, maximized: false, onClose: opts.onClose || null };
     windows.set(opts.id, win);
 
     el.querySelector('[data-act="close"]').addEventListener("click", () => closeWindow(opts.id));
@@ -299,6 +315,7 @@
   function closeWindow(id) {
     const w = windows.get(id); if (!w) return;
     playSound("close");
+    if (w.onClose) { try { w.onClose(); } catch (e) {} }
     w.el.remove(); w.taskBtn.remove(); windows.delete(id);
     if (activeId === id) activeId = null;
     // activate the next remaining window
@@ -306,6 +323,11 @@
     if (last) focusWindow(last);
   }
   function closeAllWindows() { [...windows.keys()].forEach(closeWindow); }
+  function minimizeAllWindows() {
+    playSound("minimize");
+    windows.forEach(w => { w.minimized = true; w.el.classList.add("minimized"); w.taskBtn.classList.remove("active"); });
+    activeId = null;
+  }
 
   /* ---------------- My Games (Explorer window) ---------------- */
   let gamesFilter = { cat: "All Games", q: "" };
@@ -531,7 +553,9 @@
       id: "help", title: "Help and Support — Bliss Arcade", icon: I.help, width: 620, height: 540,
       html: '<div class="stack">' +
         "<h3 style=\"color:#0046c8\">Welcome to Bliss Arcade 🎮</h3>" +
-        "<p>A Windows XP-style portal built for family game nights. The games themselves live on their own fan-run websites — clicking one opens it in a <strong>new browser tab</strong>, and this portal stays open right here.</p>" +
+        "<p><strong>I grew up on Windows XP — it's still my favorite Microsoft operating system.</strong> Its stability, and the revolution of amazing games that came out during that time, was historical. This little corner of the internet is my way of keeping that alive.</p>" +
+        "<p>So let's revisit the nostalgia together. And if you're young, or just seeing this for the first time — welcome in. This is your chance to learn, and to experience a little of what I got to experience.</p>" +
+        "<p>The games themselves live on their own fan-run websites — clicking one opens it in a <strong>new browser tab</strong>, and this portal stays open right here.</p>" +
         "<fieldset><legend>How to play</legend><ol style=\"margin-left:20px;line-height:1.7\">" +
         "<li>Click the green <strong>start</strong> button (bottom-left), then <strong>All Programs ▶ Games</strong>, pick a category, and click a game.</li>" +
         "<li>Or click any game shortcut on the desktop, or the <strong>My Games</strong> folder.</li>" +
@@ -544,8 +568,227 @@
         "<fieldset><legend>Good to know</legend>" +
         "<p style=\"line-height:1.6\">Settings (wallpaper, colors, your name, large text) live in the <strong>Control Panel</strong> and are remembered on this device. Your notes in <strong>My Documents</strong> save automatically. The classic <strong>boot screen</strong> appears on startup and on Restart (click or press any key to skip) — turn it off in Control Panel if you prefer to land straight on the desktop. Try <strong>Turn Off Computer</strong> in the Start menu when you're done — for old times' sake.</p>" +
         "</fieldset>" +
+        "<fieldset><legend>Keep the arcade running</legend>" +
+        "<p style=\"line-height:1.6\">Bliss Arcade is free to play, and I want to keep it that way. If you enjoy it, you can support it here — every bit helps keep the lights on. Thank you! ❤️</p>" +
+        '<p><a class="xp-btn primary" href="' + DONATE_URL + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;padding:6px 16px">❤️ Donate via PayPal</a></p>' +
+        "</fieldset>" +
         "<p style=\"color:#777;font-size:12px\">Bliss Arcade is a fan-made, non-commercial portal. All games are unofficial browser ports by their respective creators; game titles and trademarks belong to their owners.</p>" +
         "</div>"
+    });
+  }
+
+  /* ---------------- XP extras: Calculator, Minesweeper, Run, Date/Time ---------------- */
+  function openCalculator() {
+    let display = "0", acc = null, pending = null, fresh = true;
+    function applyOp(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "×") return a * b;
+      if (op === "÷") return b === 0 ? NaN : a / b;
+      return b;
+    }
+    function fmt(n) {
+      if (!isFinite(n)) return "Error";
+      const s = String(Math.round(n * 1e10) / 1e10);
+      return s.length > 14 ? Number(n).toExponential(6) : s;
+    }
+    openWindow({
+      id: "calc", title: "Calculator", icon: I.calc, width: 300, height: 360,
+      html: '<div class="stack"><div class="calc-display" id="calc-display">0</div>' +
+        '<div class="calc-grid">' +
+        ["C", "CE", "⌫", "÷", "7", "8", "9", "×", "4", "5", "6", "−", "1", "2", "3", "+", "±", "0", ".", "="]
+          .map(k => '<button class="calc-btn" data-k="' + k + '">' + k + "</button>").join("") +
+        "</div></div>",
+      onOpen(body) {
+        const disp = body.querySelector("#calc-display");
+        const show = () => { disp.textContent = display; };
+        body.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => {
+          const k = b.dataset.k;
+          playSound("click");
+          if (/^[0-9]$/.test(k)) { display = fresh ? k : (display === "0" ? k : display + k).slice(0, 14); fresh = false; }
+          else if (k === ".") { if (fresh) { display = "0."; fresh = false; } else if (!display.includes(".")) display += "."; }
+          else if (k === "C" || k === "CE") { display = "0"; acc = null; pending = null; fresh = true; }
+          else if (k === "⌫") { display = fresh ? "0" : (display.length > 1 ? display.slice(0, -1) : "0"); }
+          else if (k === "±") { display = display.startsWith("-") ? display.slice(1) : (display === "0" ? "0" : "-" + display); }
+          else if (k === "=") {
+            if (pending !== null && acc !== null) { display = fmt(applyOp(acc, parseFloat(display), pending)); acc = null; pending = null; fresh = true; }
+          } else {
+            const op = k === "−" ? "-" : k;
+            const v = parseFloat(display);
+            if (pending !== null && acc !== null && !fresh) acc = applyOp(acc, v, pending);
+            else acc = v;
+            pending = op; fresh = true; display = fmt(acc);
+          }
+          show();
+        }));
+      }
+    });
+  }
+
+  function openMinesweeper() {
+    const SIZE = 9, MINES = 10;
+    let mines = new Set(), revealed = new Set(), flags = new Set(), over = false, won = false;
+    let timer = null, seconds = 0, started = false;
+    const key = (r, c) => r + "," + c;
+    const neighbors = (r, c) => {
+      const out = [];
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) out.push([nr, nc]);
+      }
+      return out;
+    };
+    const countAround = (r, c) => neighbors(r, c).filter(([nr, nc]) => mines.has(key(nr, nc))).length;
+    function placeMines(safeR, safeC) {
+      mines = new Set();
+      while (mines.size < MINES) {
+        const r = Math.floor(Math.random() * SIZE), c = Math.floor(Math.random() * SIZE);
+        if (r === safeR && c === safeC) continue;
+        mines.add(key(r, c));
+      }
+    }
+    function startTimer(body) {
+      if (started) return;
+      started = true;
+      timer = setInterval(() => { seconds++; const t = body.querySelector("#ms-time"); if (t) t.textContent = String(seconds).padStart(3, "0"); }, 1000);
+    }
+    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+    openWindow({
+      id: "minesweeper", title: "Minesweeper", icon: I.mine, width: 340, height: 460,
+      html: '<div class="stack" style="text-align:center">' +
+        '<div class="ms-top"><span class="ms-counter" id="ms-mines">010</span>' +
+        '<button class="ms-face" id="ms-face" title="New game">🙂</button>' +
+        '<span class="ms-counter" id="ms-time">000</span></div>' +
+        '<div class="ms-grid" id="ms-grid"></div>' +
+        '<p style="color:#666;font-size:12px">Left-click to reveal, right-click to flag. First click is always safe.</p></div>',
+      onClose: stopTimer,
+      onOpen(body) {
+        const grid = body.querySelector("#ms-grid");
+        const face = body.querySelector("#ms-face");
+        function render() {
+          grid.innerHTML = "";
+          for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+            const b = document.createElement("button");
+            b.className = "ms-cell"; b.dataset.r = r; b.dataset.c = c;
+            b.setAttribute("aria-label", "Minesweeper cell row " + (r + 1) + " column " + (c + 1));
+            if (revealed.has(key(r, c))) {
+              b.classList.add("open");
+              if (mines.has(key(r, c))) { b.textContent = "💣"; b.classList.add("boom"); }
+              else { const n = countAround(r, c); if (n) { b.textContent = n; b.dataset.n = n; } }
+            } else if (flags.has(key(r, c))) { b.textContent = "🚩"; }
+            b.addEventListener("click", () => reveal(r, c, body));
+            b.addEventListener("contextmenu", e => {
+              e.preventDefault();
+              if (over || revealed.has(key(r, c))) return;
+              if (flags.has(key(r, c))) flags.delete(key(r, c)); else if (flags.size < MINES) flags.add(key(r, c));
+              playSound("click");
+              body.querySelector("#ms-mines").textContent = String(MINES - flags.size).padStart(3, "0");
+              render();
+            });
+            grid.appendChild(b);
+          }
+        }
+        function flood(r, c) {
+          const stack = [[r, c]];
+          while (stack.length) {
+            const [cr, cc] = stack.pop();
+            const k = key(cr, cc);
+            if (revealed.has(k) || flags.has(k) || mines.has(k)) continue;
+            revealed.add(k);
+            if (countAround(cr, cc) === 0) neighbors(cr, cc).forEach(([nr, nc]) => { if (!revealed.has(key(nr, nc))) stack.push([nr, nc]); });
+          }
+        }
+        function reveal(r, c, bdy) {
+          if (over || revealed.has(key(r, c)) || flags.has(key(r, c))) return;
+          if (!started) { placeMines(r, c); startTimer(bdy); }
+          if (mines.has(key(r, c))) {
+            revealed.add(key(r, c));
+            mines.forEach(m => revealed.add(m));
+            over = true; stopTimer();
+            face.textContent = "😵"; playSound("error");
+          } else {
+            flood(r, c);
+            if (revealed.size === SIZE * SIZE - MINES) { over = true; won = true; stopTimer(); face.textContent = "😎"; playSound("logon"); }
+            else playSound("click");
+          }
+          render();
+        }
+        face.addEventListener("click", () => {
+          mines = new Set(); revealed = new Set(); flags = new Set();
+          over = false; won = false; started = false; seconds = 0; stopTimer();
+          body.querySelector("#ms-mines").textContent = "010";
+          body.querySelector("#ms-time").textContent = "000";
+          face.textContent = "🙂"; playSound("click"); render();
+        });
+        render();
+      }
+    });
+  }
+
+  function openRun() {
+    openWindow({
+      id: "run", title: "Run", icon: I.run, width: 430, height: 210,
+      html: '<div class="stack"><p>Type the name of a program, game, or web address, and Bliss Arcade will open it for you.</p>' +
+        '<div class="field-row"><label for="run-input">Open:</label><input type="text" id="run-input" style="flex:1" autocomplete="off" placeholder="e.g. calc, minesweeper, aim, notepad"></div>' +
+        '<p class="saved-note" id="run-msg" style="color:#a33"></p>' +
+        '<p><button class="xp-btn primary" id="run-ok">OK</button> ' +
+        '<button class="xp-btn" id="run-cancel">Cancel</button> ' +
+        '<button class="xp-btn" id="run-browse">Browse…</button></p></div>',
+      onOpen(body) {
+        const input = body.querySelector("#run-input");
+        const msg = body.querySelector("#run-msg");
+        const go = () => {
+          const q = input.value.trim().toLowerCase();
+          if (!q) { input.focus(); return; }
+          const map = {
+            calc: openCalculator, calculator: openCalculator,
+            minesweeper: openMinesweeper, mines: openMinesweeper,
+            aim: openAim, notepad: openDocuments, help: openHelp,
+            "my games": () => openMyGames("All Games"), games: () => openMyGames("All Games"),
+            tour: openXpTour, awesome: openAwesome, donate: openDonate, paypal: openDonate,
+            "control panel": openSettings, control: openSettings,
+            "my computer": openMyComputer, recycle: openRecycle
+          };
+          if (map[q]) { closeWindow("run"); map[q](); return; }
+          const game = GAMES.find(g => (g.title + " " + g.short).toLowerCase().includes(q) || q.includes(g.short.toLowerCase()));
+          if (game) { closeWindow("run"); launchGame(game); return; }
+          if (/^https?:\/\//.test(q)) {
+            const a = document.createElement("a");
+            a.href = q; a.target = "_blank"; a.rel = "noopener noreferrer";
+            document.body.appendChild(a); a.click(); a.remove();
+            closeWindow("run"); return;
+          }
+          playSound("error");
+          msg.textContent = "Windows cannot find '" + input.value.trim() + "'. Check the spelling and try again.";
+        };
+        body.querySelector("#run-ok").addEventListener("click", go);
+        body.querySelector("#run-cancel").addEventListener("click", () => closeWindow("run"));
+        body.querySelector("#run-browse").addEventListener("click", () => { closeWindow("run"); openMyGames("All Games"); });
+        input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+        input.focus();
+      }
+    });
+  }
+
+  function openDateTime() {
+    const now = new Date();
+    const year = now.getFullYear(), month = now.getMonth();
+    const first = new Date(year, month, 1).getDay();
+    const days = new Date(year, month + 1, 0).getDate();
+    const monthName = now.toLocaleDateString([], { month: "long", year: "numeric" });
+    let cells = "";
+    for (let i = 0; i < first; i++) cells += "<td></td>";
+    for (let d = 1; d <= days; d++) {
+      cells += '<td class="' + (d === now.getDate() ? "today" : "") + '">' + d + "</td>";
+      if ((first + d) % 7 === 0) cells += "</tr><tr>";
+    }
+    openWindow({
+      id: "datetime", title: "Date and Time Properties", icon: I.calendar, width: 380, height: 360,
+      html: '<div class="stack"><h3 style="color:#0046c8">' + esc(monthName) + "</h3>" +
+        '<table class="cal-table"><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr><tr>' + cells + "</tr></table>" +
+        "<p>Today is <strong>" + esc(now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + "</strong>.</p>" +
+        "<p style=\"color:#666;font-size:12px\">The clock follows your device's time — just like the real XP tray clock. (Read-only here: this is a web page, not your system clock.)</p></div>"
     });
   }
 
@@ -721,14 +964,44 @@
     Object.keys(state).forEach(key => {
       state[key].forEach(p => { if (p.screen_name) names.push(p.screen_name); });
     });
-    const unique = [...new Set(names)].sort((a, b) => a.localeCompare(b));
+    let unique = [...new Set(names)].sort((a, b) => a.localeCompare(b));
+    if (!unique.length && aimName) unique = [aimName];
     list.innerHTML = unique.length
       ? unique.map(n => "<li>" + esc(n) + (n === aimName ? " (you)" : "") + "</li>").join("")
       : '<li style="color:#888">Nobody here yet — just you.</li>';
     if (count) count.textContent = unique.length;
   }
+  let aimPollTimer = null;
+  function aimStopPolling() { if (aimPollTimer) { clearInterval(aimPollTimer); aimPollTimer = null; } }
+  /* Polling fallback: if Realtime never subscribes (blocked socket, outage),
+     the lobby still works — new messages are fetched over plain REST every
+     5 seconds. Sending always uses REST, so it works in either mode. */
+  function aimStartPolling() {
+    aimStopPolling();
+    aimPollTimer = setInterval(async () => {
+      if (!byId("aim59-log") || !aimClient || !aimName) return;
+      try {
+        const { data, error } = await aimClient.from("messages")
+          .select("id,screen_name,body,client_id,created_at")
+          .order("created_at", { ascending: false }).limit(20);
+        if (error || !data) return;
+        data.reverse().forEach(row => aimAppendRow(row));
+      } catch (e) { /* next poll retries */ }
+    }, 5000);
+  }
+  function aimLeave() {
+    aimStopPolling();
+    if (aimChannel) {
+      const ch = aimChannel;
+      aimChannel = null;
+      try { const p = ch.unsubscribe(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    }
+  }
   async function aimConnect() {
     if (!aimConfigured()) { aimSetStatus("Chat is being set up — check back soon."); return false; }
+    // Drop any stale channel first: reusing a channel that already errored
+    // (or was subscribed once) never re-subscribes cleanly.
+    aimLeave();
     aimCache = [];
     aimSeenIds = new Set();
     try {
@@ -742,26 +1015,53 @@
         .order("created_at", { ascending: false }).limit(50);
       if (error) throw error;
       (data || []).reverse().forEach(row => aimAppendRow(row));
-      if (!aimChannel) {
-        aimChannel = aimClient.channel("aim-lobby")
-          .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
-            const row = payload.new;
-            if (!row || !byId("aim59-log")) return; // window closed — ignore
-            aimAppendRow(row);
-            if (row.screen_name !== aimName) playSound("logon"); // doorbell for others' messages
-          })
-          .on("presence", { event: "sync" }, aimRenderBuddies)
-          .on("presence", { event: "join" }, aimRenderBuddies)
-          .on("presence", { event: "leave" }, aimRenderBuddies);
+      const channel = aimClient.channel("aim-lobby")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+          const row = payload.new;
+          if (!row || !byId("aim59-log")) return; // window closed — ignore
+          aimAppendRow(row);
+          if (row.screen_name !== aimName) playSound("logon"); // doorbell for others' messages
+        })
+        .on("presence", { event: "sync" }, aimRenderBuddies)
+        .on("presence", { event: "join" }, aimRenderBuddies)
+        .on("presence", { event: "leave" }, aimRenderBuddies);
+      aimChannel = channel;
+      // FIX (Dec 15, 2026): RealtimeChannel.subscribe() takes a CALLBACK
+      // that receives "SUBSCRIBED" / "TIMED_OUT" / "CHANNEL_ERROR" — it does
+      // NOT return the status. The old code did
+      //   const status = await aimChannel.subscribe();
+      // which awaited the Phoenix join Push object (never the string
+      // "SUBSCRIBED"), so the check always threw and every sign-on landed
+      // on "Couldn't reach the chat server" even though the Supabase
+      // project, the messages table, RLS and the REST API all worked fine
+      // (REST select returned 200 with the Dec 14 messages). Subscribe
+      // through the callback, with a 15s timeout, and only track presence
+      // once actually subscribed.
+      const status = await new Promise(resolve => {
+        let done = false;
+        const finish = s => { if (!done) { done = true; clearTimeout(timer); resolve(s); } };
+        const timer = setTimeout(() => finish("TIMED_OUT"), 15000);
+        channel.subscribe((s, err) => {
+          if (err) finish("CHANNEL_ERROR");
+          else finish(s);
+        });
+      });
+      if (status !== "SUBSCRIBED") {
+        // Realtime didn't attach (blocked socket, outage, …) — the lobby
+        // still works via the polling fallback; sending is REST either way.
+        aimSetStatus("Live updates didn't connect (" + status + ") — checking for new messages every few seconds instead.");
+        aimStartPolling();
+        aimRenderBuddies();
+        return true;
       }
-      const status = await aimChannel.subscribe();
-      if (status !== "SUBSCRIBED" && status !== "TIMED_OUT") throw new Error("Could not subscribe (" + status + ").");
-      await aimChannel.track({ screen_name: aimName });
+      try { await channel.track({ screen_name: aimName }); } catch (e) { /* presence is nice-to-have; chat still works */ }
       aimRenderBuddies();
       aimSetStatus("You're in the lobby — say hi! Messages are public to everyone here.");
       return true;
     } catch (e) {
-      aimSetStatus("Couldn't reach the chat server. Check the Supabase setup, then reopen AIM.");
+      aimLeave();
+      const detail = e && e.message ? String(e.message).slice(0, 140) : "connection failed";
+      aimSetStatus("Couldn't reach the chat server (" + detail + "). Check the Supabase setup, then reopen AIM.");
       return false;
     }
   }
@@ -845,7 +1145,10 @@
         const nameInput = body.querySelector("#aim59-name");
         const say = (text, warn) => { note.textContent = text; note.classList.toggle("warn", !!warn); };
         if (!configured) {
-          say("Chat is being set up — the lobby opens once Supabase is connected. Check back soon!", true);
+          const libMissing = !!(window.BLISS_SUPABASE && window.BLISS_SUPABASE.url && typeof window.supabase === "undefined");
+          say(libMissing
+            ? "The chat library didn't load — check your connection, then close and reopen AIM."
+            : "Chat is being set up — the lobby opens once Supabase is connected. Check back soon!", true);
           signonBtn.disabled = true;
           nameInput.disabled = true;
           body.querySelector("#aim59-name-drop").disabled = true;
@@ -918,6 +1221,7 @@
   function openAimChat() {
     openWindow({
       id: "aim", title: AIM_ROOM + " - Instant Message", icon: I.aim, width: 680, height: 520,
+      onClose: aimLeave,
       html:
         '<div class="aim59-im">' +
         '<div class="aim59-menubar">' +
@@ -1078,7 +1382,9 @@
       ["Recycle Bin", I.recycle, false, () => openRecycle()],
       [null, null, false, null],
       ["Control Panel", I.gear, false, () => openSettings()],
-      ["Help and Support", I.help, false, () => openHelp()]
+      ["Help and Support", I.help, false, () => openHelp()],
+      ["Run…", I.run, false, () => openRun()],
+      ["Support Bliss Arcade", I.donate, false, () => openDonate()]
     ];
     const right = byId("start-right");
     right.innerHTML = "";
@@ -1111,9 +1417,13 @@
         '<span class="m-title">' + esc(cat) + '</span><span class="m-arrow">▶</span></button>' +
         '<div class="prog-submenu">' + sub + "</div></div>";
     });
-    html += '<div class="menu-sep"></div><div class="prog-caption">INTERNET</div>' +
+    html += '<div class="menu-sep"></div><div class="prog-caption">WINDOWS GAMES</div>' +
+      '<button class="menu-item" data-prog="minesweeper">' + I.mine + '<span class="m-title">Minesweeper</span></button>' +
+      '<div class="menu-sep"></div><div class="prog-caption">INTERNET</div>' +
       '<button class="menu-item" data-prog="aim">' + I.aim + '<span class="m-title">AIM</span></button>' +
       '<div class="menu-sep"></div><div class="prog-caption">ACCESSORIES</div>' +
+      '<button class="menu-item" data-prog="calc">' + I.calc + '<span class="m-title">Calculator</span></button>' +
+      '<button class="menu-item" data-prog="notepad">' + I.doc + '<span class="m-title">Notepad</span></button>' +
       '<button class="menu-item" data-prog="xptour">' + I.tour + '<span class="m-title">Windows XP Tour</span></button>' +
       '<button class="menu-item" data-prog="mygames">' + I.gamesfolder + '<span class="m-title">My Games window</span></button>' +
       '<button class="menu-item" data-prog="computer">' + I.computer + '<span class="m-title">My Computer</span></button>' +
@@ -1125,7 +1435,7 @@
     panel.querySelectorAll("[data-launch]").forEach(b => b.addEventListener("click", () => launchGame(gameById(b.dataset.launch))));
     panel.querySelectorAll("[data-prog]").forEach(b => b.addEventListener("click", () => {
       closeStart(); playSound("click");
-      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp, xptour: openXpTour, awesome: openAwesome, aim: openAim })[b.dataset.prog]();
+      ({ mygames: () => openMyGames("All Games"), computer: openMyComputer, settings: openSettings, help: openHelp, xptour: openXpTour, awesome: openAwesome, aim: openAim, calc: openCalculator, minesweeper: openMinesweeper, notepad: openDocuments, run: openRun })[b.dataset.prog]();
     }));
     panel.querySelectorAll(".prog-folder").forEach(folder => {
       const btn = folder.querySelector(".menu-item");
@@ -1265,6 +1575,41 @@
     settings.sound = !settings.sound; saveSettings(); applySettings();
     if (settings.sound) playSound("startup");
   });
+
+  byId("clock").addEventListener("click", () => { playSound("click"); openDateTime(); });
+
+  /* Desktop right-click menu (XP-style): only on the bare desktop, not on
+     icons, windows, the taskbar or the Start menu. */
+  const ctxMenu = document.createElement("div");
+  ctxMenu.className = "ctx-menu"; ctxMenu.id = "ctx-menu"; ctxMenu.hidden = true;
+  ctxMenu.innerHTML =
+    '<button class="ctx-item" data-ctx="refresh">Refresh</button>' +
+    '<button class="ctx-item" data-ctx="arrange">Arrange Icons By Name</button>' +
+    '<button class="ctx-item" data-ctx="props">Properties</button>' +
+    '<div class="ctx-sep"></div>' +
+    '<button class="ctx-item" data-ctx="about">About Bliss Arcade</button>' +
+    '<button class="ctx-item" data-ctx="donate">❤️ Support Bliss Arcade</button>';
+  document.body.appendChild(ctxMenu);
+  const hideCtx = () => { ctxMenu.hidden = true; };
+  ctxMenu.querySelectorAll("[data-ctx]").forEach(b => b.addEventListener("click", () => {
+    hideCtx(); playSound("click");
+    const act = b.dataset.ctx;
+    if (act === "refresh") renderDesktop();
+    else if (act === "arrange") { desktopSorted = !desktopSorted; renderDesktop(); }
+    else if (act === "props") openSettings();
+    else if (act === "about") openHelp();
+    else if (act === "donate") openDonate();
+  }));
+  document.addEventListener("contextmenu", e => {
+    const onDesktop = e.target === byId("wallpaper") || e.target === byId("desktop-icons") || e.target === document.body;
+    if (!onDesktop) return; // let windows, icons and inputs keep their own behavior
+    e.preventDefault();
+    ctxMenu.hidden = false;
+    ctxMenu.style.left = Math.min(e.clientX, window.innerWidth - 220) + "px";
+    ctxMenu.style.top = Math.min(e.clientY, window.innerHeight - 190) + "px";
+  });
+  document.addEventListener("pointerdown", e => { if (!e.target.closest("#ctx-menu")) hideCtx(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideCtx(); });
 
   // Startup sequence: boot screen -> logon (skippable in Control Panel settings).
   if (settings.bootScreen) startBoot(() => showLogin("Logging on…"));
