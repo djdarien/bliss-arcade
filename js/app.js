@@ -38,7 +38,9 @@
     calc: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="#2b3a55" stroke="#111" stroke-width="2"/><rect x="11" y="9" width="26" height="9" rx="2" fill="#bfe3ff"/><g fill="#dfe9f7"><rect x="11" y="22" width="7" height="6" rx="1"/><rect x="20" y="22" width="7" height="6" rx="1"/><rect x="29" y="22" width="8" height="6" rx="1"/><rect x="11" y="31" width="7" height="6" rx="1"/><rect x="20" y="31" width="7" height="6" rx="1"/><rect x="29" y="31" width="8" height="6" rx="1"/></g></svg>',
     run: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="3" fill="#dfe9f7" stroke="#7d8aa0" stroke-width="2"/><rect x="8" y="11" width="32" height="20" rx="2" fill="#2b6cb0"/><path d="M14 26h14M24 20l7 6-7 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="38" width="18" height="4" rx="2" fill="#9aa7ba"/></svg>',
     calendar: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="3" fill="#fff" stroke="#7d8aa0" stroke-width="2"/><rect x="6" y="9" width="36" height="9" rx="3" fill="#d34a2e"/><path d="M14 5v8M34 5v8" stroke="#7d8aa0" stroke-width="3" stroke-linecap="round"/><g fill="#2b6cb0"><rect x="11" y="23" width="5" height="5"/><rect x="19" y="23" width="5" height="5"/><rect x="27" y="23" width="5" height="5"/><rect x="11" y="31" width="5" height="5"/><rect x="19" y="31" width="5" height="5"/></g></svg>',
-    mine: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="29" r="14" fill="#2b2b2b" stroke="#111" stroke-width="2"/><ellipse cx="16" cy="23" rx="5" ry="3" fill="#8a97a8" transform="rotate(-25 16 23)"/><rect x="27" y="13" width="7" height="6" rx="1.5" fill="#7d5a2e"/><path d="M31 14c2-6 7-9 11-8" fill="none" stroke="#c98a4b" stroke-width="2.6"/><path d="M43 3l1.6 3.4L48 8l-3.4 1.6L43 13l-1.6-3.4L38 8l3.4-1.6z" fill="#ffd94d"/></svg>'
+    mine: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="29" r="14" fill="#2b2b2b" stroke="#111" stroke-width="2"/><ellipse cx="16" cy="23" rx="5" ry="3" fill="#8a97a8" transform="rotate(-25 16 23)"/><rect x="27" y="13" width="7" height="6" rx="1.5" fill="#7d5a2e"/><path d="M31 14c2-6 7-9 11-8" fill="none" stroke="#c98a4b" stroke-width="2.6"/><path d="M43 3l1.6 3.4L48 8l-3.4 1.6L43 13l-1.6-3.4L38 8l3.4-1.6z" fill="#ffd94d"/></svg>',
+    fsEnter: '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V6h10M32 6h10v10M42 32v10H32M16 42H6V32"/></g></svg>',
+    fsExit: '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6H6v10M42 16V6H32M32 42h10V32M6 32v10h10"/></g></svg>'
   };
   const DONATE_URL = "https://www.paypal.com/paypalme/djdarien";
   function openDonate() {
@@ -1370,8 +1372,9 @@
     left.querySelectorAll("[data-launch]").forEach(b => b.addEventListener("click", () => launchGame(gameById(b.dataset.launch))));
     const ap = byId("all-programs-btn");
     if (ap) {
+      // Click-only (Dec 15, 2026): the flyout used to pop open on hover,
+      // which kept opening it by accident while browsing the Start menu.
       ap.addEventListener("click", e => { e.stopPropagation(); togglePrograms(); });
-      ap.addEventListener("mouseenter", () => { if (window.matchMedia("(pointer:fine)").matches) showPrograms(true); });
     }
   }
   function renderStartRight() {
@@ -1442,7 +1445,7 @@
       const open = () => {
         panel.querySelectorAll(".prog-folder").forEach(f => f.classList.toggle("open", f === folder));
       };
-      btn.addEventListener("mouseenter", () => { if (window.matchMedia("(pointer:fine)").matches) open(); });
+      // Click-only (Dec 15, 2026): submenus used to open on hover too.
       btn.addEventListener("click", e => {
         e.stopPropagation();
         const wasOpen = folder.classList.contains("open");
@@ -1575,6 +1578,31 @@
     settings.sound = !settings.sound; saveSettings(); applySettings();
     if (settings.sound) playSound("startup");
   });
+
+  /* Full screen button (taskbar tray, next to the lock icon). Uses the
+     Fullscreen API; browsers that block it (or iframes without permission)
+     just play the error sound and stay put. Esc exits, as usual. */
+  const fsBtn = byId("tray-fullscreen");
+  function updateFsBtn() {
+    if (!fsBtn) return;
+    const on = !!document.fullscreenElement;
+    fsBtn.classList.toggle("active", on);
+    fsBtn.innerHTML = on ? I.fsExit : I.fsEnter;
+    fsBtn.title = on ? "Exit full screen (Esc)" : "Full screen";
+    fsBtn.setAttribute("aria-label", on ? "Exit full screen" : "Full screen");
+  }
+  if (fsBtn) {
+    updateFsBtn();
+    fsBtn.addEventListener("click", async () => {
+      playSound("click");
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        else playSound("error");
+      } catch (e) { playSound("error"); }
+    });
+    document.addEventListener("fullscreenchange", updateFsBtn);
+  }
 
   byId("clock").addEventListener("click", () => { playSound("click"); openDateTime(); });
 

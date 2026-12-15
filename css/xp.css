@@ -289,6 +289,7 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 .tray-btn { background: none; border: none; color: #fff; display: flex; padding: 3px; border-radius: 3px; }
 .tray-btn svg { width: 17px; height: 17px; }
 .tray-btn:hover { background: rgba(255,255,255,.25); }
+.tray-btn.active { background: rgba(255,255,255,.35); box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
 #clock { min-width: 62px; text-align: center; text-shadow: 1px 1px 1px rgba(0,0,0,.4); }
 
 /* ---- start menu ---- */

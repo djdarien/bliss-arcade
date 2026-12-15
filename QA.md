@@ -1,5 +1,12 @@
 # Bliss Arcade — QA report
 
+## Update — Dec 15, 2026, ~10:00 AM ET: click-only Start menu flyouts + taskbar full screen button
+
+- **Start menu hover fix:** the All Programs flyout and the game-category submenus used to open on `mouseenter` (fine-pointer only), so they kept popping open by accident while moving across the Start menu. Both hover handlers are removed — the Start menu itself was already click-only. All Programs and each category now open/close on click only (second click closes).
+- **Full screen button:** new tray button in the taskbar, bottom-right, right after the lock icon and before the clock. Toggles the Fullscreen API (Esc exits as usual); the icon switches between expand/compress and the button highlights while full screen is on. Browsers/frames that block fullscreen just play the error sound and stay put.
+- **Checks:** `node --check` passes; jsdom smoke test — Start menu opens on click, hovering All Programs no longer opens the flyout (false), clicking it opens it (true), category submenu hover false / click true / second click closes, tray order is sound → lock → full screen → clock, and clicking full screen with no Fullscreen API available throws nothing.
+- Live-browser verification of this deploy to follow.
+
 ## Update — Dec 15, 2026, ~9:30 AM ET: AIM/Supabase fix, PayPal donate, new welcome, Minesweeper + Calculator + Run + Date/Time + right-click menu
 
 ### The chat bug — root cause found and fixed

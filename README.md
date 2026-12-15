@@ -35,7 +35,8 @@ Every visit starts with the XP boot screen — click or press any key to skip it
 
 - **Boot screen** — XP-style startup, skippable with a click, tap, or any key
 - **Desktop** — shortcuts for all 16 games plus My Computer, My Documents, My Games, Recycle Bin, Control Panel, Help, AIM and Support Bliss Arcade (PayPal)
-- **Start menu** — pinned favorites, recently played, live game search, All Programs flyout, Run… and Support Bliss Arcade
+- **Start menu** — pinned favorites, recently played, live game search, All Programs flyout, Run… and Support Bliss Arcade. Flyouts and category submenus are click-only (no hover-opening).
+- **Taskbar** — full screen button in the tray, next to the lock icon
 - **AIM 5.9 lobby chat** — sign on with a screen name and chat live with everyone on the site (Supabase Realtime, with a REST polling fallback if live updates can't connect)
 - **Minesweeper, Calculator, Run dialog, Date/Time calendar** — built-in XP apps, plus Show Desktop in Quick Launch and a right-click desktop menu (Refresh, Arrange Icons, Properties)
 - **Welcome window** — the story of growing up on XP, shown on first visit (Help and Support any time after)
