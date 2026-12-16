@@ -1625,13 +1625,13 @@
      real XP icons from the WinTC Luna set. */
   const flagSrc = byId("boot-flag") ? byId("boot-flag").src : "";
   const startSvg = document.querySelector("#start-button svg");
-  if (startSvg && flagSrc) startSvg.outerHTML = '<img class="start-flag" src="' + flagSrc + '" alt="">';
+  if (startSvg && flagSrc) startSvg.outerHTML = '<img class="start-flag" src="' + flagSrc + '" width="20" height="18" alt="">';
   const lockSvg = byId("tray-lock");
-  if (lockSvg) lockSvg.outerHTML = '<img class="tray-lock-img" src="' + LOCK_IMG_SRC + '" alt="">';
+  if (lockSvg) lockSvg.outerHTML = '<img class="tray-lock-img" src="' + LOCK_IMG_SRC + '" width="17" height="17" alt="">';
   const logoffSvg = document.querySelector("#logoff-btn svg");
-  if (logoffSvg) logoffSvg.outerHTML = '<img src="' + LOGOFF_IMG_SRC + '" alt="">';
+  if (logoffSvg) logoffSvg.outerHTML = '<img src="' + LOGOFF_IMG_SRC + '" width="24" height="24" alt="">';
   const turnoffSvg = document.querySelector("#turnoff-btn svg");
-  if (turnoffSvg) turnoffSvg.outerHTML = '<img src="' + TURNOFF_IMG_SRC + '" alt="">';
+  if (turnoffSvg) turnoffSvg.outerHTML = '<img src="' + TURNOFF_IMG_SRC + '" width="24" height="24" alt="">';
   const loginFlag = byId("logon-flag");
   if (loginFlag && flagSrc) loginFlag.src = flagSrc;
 
