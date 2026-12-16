@@ -1,5 +1,15 @@
 # Bliss Arcade — QA report
 
+## Update — Dec 15, 2026, ~4:45 PM ET: real XP icons, real Windows flag, XP Pro boot logo
+
+- **Source:** icons from the [WinTC project](https://github.com/rozniak/xfce-winxp-tc) (`icons/luna/res/48x48/`, plus `windows/notepad/icons/48x48/notepad.png`), cloned and inspected locally. The flag is the glossy Windows flag from the photo Darien supplied (518×457 JPG), converted to a transparent PNG (white background and pane gaps removed with a soft alpha edge; a quantized copy showed visible banding on the green/blue panes, so the clean 256px PNG is used, ~62KB).
+- **Icons swapped to the real Luna set (16):** My Computer (`computer.png`), folder (`folder.png`), My Games (`gamepad.png`), My Documents (`folder_documents.png`), Recycle Bin (`bin.png`), Control Panel (`control_panel.png`), Help (`help.png`), hard drive (`drive_disk.png`), volume on/off (`volume_on/off.png`), Date and Time (`calendar.png`), Run (`run.png`), Notepad (`notepad.png`, new `I.notepad` key — the All Programs Notepad row now uses it instead of the document icon), tray lock / Log Off / Turn Off (`lock.png`, `logoff.png`, `shutdown.png`, swapped in at init). Masters kept in `assets/icons/`; all inlined in `js/app.js` as data URIs because snapshot pushes cannot carry binaries.
+- **Still hand-drawn (no real version in the reference set):** all 16 game icons, Minesweeper, Calculator, the checkered flag used for game-category folders, donate heart, Awesome star, XP Tour, All Programs.
+- **Windows flag:** the real flag image is inlined once in `index.html` as `<img id="boot-flag">`; JS reuses its data URI for the Start button (replaces the flat 4-pane SVG) and the logon screen (new flag at the top-right, like the real welcome screen). CSS sizes it per context.
+- **Boot logo:** now the Microsoft Windows XP Professional title + flag together — flag image on the right, "Microsoft® / Windows xp / Professional" in white on the black boot screen (the "xp" stays orange), replacing the old "BlissArcade / Bliss xp" wordmark. Corner credits still say Bliss Arcade.
+- **Checks:** `node --check` passes; no swapped key still has an SVG in `app.js`; jsdom test — boot flag img with data-URI src, boot word reads "Microsoft® Windowsxp Professional", 6 of 24 desktop icons are real-icon imgs (the 6 swapped system icons; AIM uses its own img, donate stays SVG), Start-button flag / tray lock / tray sound / footer Log Off + Turn Off / logon flag all present, Quick Launch 4/4 imgs, My Computer titlebar + 3 drive rows imgs, All Programs 5/10 rows with real-icon imgs (notepad, mygames, computer, settings, help), Start-right 7/7.
+- Live-browser verification of this deploy to follow.
+
 ## Update — Dec 15, 2026, ~10:25 AM ET: real AOL running-man icon
 
 - **The icon:** the hand-drawn SVG running man is replaced with the real AOL logo from the photo Darien supplied (410×410 JPG). Converted to a transparent PNG (white background removed with a soft alpha edge, the ™ in the corner painted out, colors snapped to the logo's yellow #FFDF00 and black, trimmed and sized to 234×256).

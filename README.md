@@ -34,6 +34,7 @@ Every visit starts with the XP boot screen — click or press any key to skip it
 ## Features
 
 - **Boot screen** — XP-style startup, skippable with a click, tap, or any key
+- **Real Windows flag + real XP icons** — the glossy Windows flag (from Darien's photo) on the Start button, boot screen and logon screen; system icons (My Computer, My Documents, Recycle Bin, Control Panel, Help, drives, Run, Notepad, volume, lock, Log Off / Turn Off) are the real Luna icons from the [WinTC project](https://github.com/rozniak/xfce-winxp-tc), inlined as data URIs (masters in `assets/icons/`). The boot logo is the Microsoft Windows XP Professional title + flag together. Game art and Minesweeper/Calculator stay hand-drawn — no real versions of those in the reference set.
 - **Desktop** — shortcuts for all 16 games plus My Computer, My Documents, My Games, Recycle Bin, Control Panel, Help, AIM and Support Bliss Arcade (PayPal)
 - **Start menu** — pinned favorites, recently played, live game search, All Programs flyout, Run… and Support Bliss Arcade. Flyouts and category submenus are click-only (no hover-opening).
 - **Taskbar** — full screen button in the tray, next to the lock icon

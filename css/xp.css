@@ -632,3 +632,31 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 .start-right .menu-item img.aim-img { width: 26px; height: 26px; }
 .aim59-banner img.aim-img { width: 110px; height: 110px; }
 .aim59-go img.aim-img { width: 26px; height: 26px; }
+
+/* ---- Real XP icons (Dec 15, 2026) ---- */
+/* Raster icons from the WinTC Luna set arrive as <img class="xp-icon-img">;
+   size them exactly where the old inline SVGs were sized. */
+.desktop-icon img.xp-icon-img { width: 40px; height: 40px; filter: drop-shadow(1px 2px 2px rgba(0,0,0,.45)); }
+.window-titlebar img.xp-icon-img, .task-btn img.xp-icon-img { width: 16px; height: 16px; flex: none; }
+.drive-row img.xp-icon-img { width: 36px; height: 36px; flex: none; }
+.tile img.xp-icon-img { width: 40px; height: 40px; }
+.field-row img.xp-icon-img { width: 34px; height: 34px; flex: none; }
+.ql-btn img.xp-icon-img { width: 20px; height: 20px; }
+.tray-btn img.xp-icon-img { width: 17px; height: 17px; }
+.menu-item img.xp-icon-img { width: 30px; height: 30px; flex: none; }
+.start-right .menu-item img.xp-icon-img { width: 26px; height: 26px; }
+.footer-btn img { width: 24px; height: 24px; }
+/* Real Windows flag: Start button, tray lock, boot logo, logon screen. */
+#start-button img.start-flag { width: 20px; height: 20px; }
+body[data-theme="silver"] #start-button img.start-flag { filter: none; }
+.tray-lock-img { width: 17px; height: 17px; }
+.boot-logo img#boot-flag { position: absolute; right: 12px; top: 0; width: 172px; height: auto; }
+.boot-pro { font-size: 44px; margin-left: 4px; line-height: 1.05; letter-spacing: .01em; }
+.login-flag { position: absolute; top: 24px; right: 32px; width: 72px; height: auto; }
+@media (max-width: 700px) {
+  .desktop-icon img.xp-icon-img { width: 34px; height: 34px; }
+  .footer-btn img { width: 20px; height: 20px; }
+  .boot-logo img#boot-flag { width: 92px; }
+  .boot-pro { font-size: 24px; }
+  .login-flag { top: 14px; right: 16px; width: 44px; }
+}
