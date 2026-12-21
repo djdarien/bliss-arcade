@@ -127,8 +127,20 @@
 <!-- Standby black screen -->
 <div class="overlay" id="standby-screen">Standby — click anywhere to wake up</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="js/vendor/supabase.min.js"></script>
+<script>
+/* Offline-first Supabase: the library is vendored locally above. Only if
+   that load failed (e.g. a damaged copy) fall back to the CDN copy. */
+if (typeof window.supabase === "undefined") {
+  var _sb = document.createElement("script");
+  _sb.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
+  document.currentScript.after(_sb);
+}
+</script>
 <script src="js/supabase-config.js"></script>
+<script src="js/vendor/webamp/webamp.min.js"></script>
+<script src="js/vendor/webamp/webamp-butterchurn.js"></script>
+<script src="js/music.js"></script>
 <script src="js/games.js"></script>
 <script src="js/app.js"></script>
 </body>

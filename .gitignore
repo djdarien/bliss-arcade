@@ -4,3 +4,7 @@ Desktop.ini
 .DS_Store
 .vscode/
 *.tmp
+node_modules/
+dist/
+out/
+*.log

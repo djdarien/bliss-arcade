@@ -57,35 +57,11 @@ body[data-theme="silver"] #start-button svg { filter: none; }
 .wp-aspens { background: url("../assets/wallpapers/golden-aspens.jpg") center/cover no-repeat #c99a2e; }
 .wp-fallpeaks { background: url("../assets/wallpapers/fall-peaks.jpg") center/cover no-repeat #5a7a9a; }
 .wp-oakcreek { background: url("../assets/wallpapers/oak-creek.jpg") center/cover no-repeat #a05a2a; }
-.wp-blissclassic {
-  background:
-    radial-gradient(ellipse 150% 78% at 28% 122%, #7cb65c 0%, #558c3e 42%, #3d6d2e 58%, rgba(61,109,46,0) 59%),
-    linear-gradient(180deg,#4f9be0 0%,#8fc3ee 46%,#c3e2f5 62%,#dcefc9 100%);
-}
-.wp-azul {
-  background:
-    radial-gradient(ellipse 90% 42% at 70% 18%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
-    radial-gradient(ellipse 140% 70% at 20% 115%, #2f7fa8 0%, #1c5d8c 55%, rgba(28,93,140,0) 56%),
-    linear-gradient(180deg,#3d8fc9,#7dbbd8 55%,#a9d4e6);
-}
-.wp-autumn {
-  background:
-    radial-gradient(circle at 50% 72%, #ffe29a 0%, rgba(255,226,154,0) 26%),
-    radial-gradient(ellipse 150% 60% at 50% 125%, #8a4b16 0%, #6e3410 50%, rgba(110,52,16,0) 51%),
-    linear-gradient(180deg,#f9a03f 0%,#ef6c2a 42%,#c73e1d 72%,#7a2a12);
-}
-.wp-ripple {
-  background:
-    radial-gradient(ellipse 80% 34% at 30% 30%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%),
-    radial-gradient(ellipse 110% 55% at 75% 105%, #57a773 0%, #2f7d4f 55%, rgba(47,125,79,0) 56%),
-    linear-gradient(180deg,#7fc8bc,#4aa08e 55%,#2f7d6b);
-}
-.wp-stonehenge {
-  background:
-    radial-gradient(circle at 82% 22%, rgba(255,240,200,.9) 0%, rgba(255,240,200,0) 14%),
-    radial-gradient(ellipse 150% 55% at 50% 118%, #3b3355 0%, #2b2440 52%, rgba(43,36,64,0) 53%),
-    linear-gradient(180deg,#3a3f7a 0%,#8a4a7d 38%,#e06a4a 68%,#f7a04b 88%);
-}
+.wp-blissclassic { background: url("../assets/wallpapers/blissclassic.jpg") center/cover no-repeat #5a8f3c; }
+.wp-azul { background: url("../assets/wallpapers/azul.jpg") center/cover no-repeat #2f6fb0; }
+.wp-autumn { background: url("../assets/wallpapers/autumn.jpg") center/cover no-repeat #8a4b16; }
+.wp-ripple { background: url("../assets/wallpapers/ripple.jpg") center/cover no-repeat #2f7d4f; }
+.wp-stonehenge { background: url("../assets/wallpapers/desert.jpg") center/cover no-repeat #b5651d; }
 .wp-teal { background: #008080; }
 .wp-blissclassic, .wp-azul, .wp-autumn, .wp-ripple, .wp-stonehenge, .wp-teal, .wp-autumnlane, .wp-kawaguchiko, .wp-aspens, .wp-fallpeaks, .wp-oakcreek { background-size: cover; }
 
@@ -601,6 +577,13 @@ legend { font-weight: bold; color: #0046c8; padding: 0 4px; }
 .ms-cell[data-n="5"] { color: #800; } .ms-cell[data-n="6"] { color: #088; }
 .ms-cell[data-n="7"] { color: #000; } .ms-cell[data-n="8"] { color: #888; }
 
+/* Snake (built-in, Phase 3) — score row reuses the Minesweeper .ms-top/.ms-counter */
+.snake-board {
+  display: block; margin: 6px auto; background: #123f12;
+  border: 2px solid #7f7f7f; border-radius: 2px; outline: none;
+}
+.snake-board:focus { border-color: #245edb; }
+
 /* Date/Time calendar */
 .cal-table { border-collapse: collapse; width: 100%; background: #fff; }
 .cal-table th, .cal-table td { border: 1px solid #d4d0c8; padding: 7px 4px; text-align: center; font-size: 13px; }
@@ -659,4 +642,11 @@ body[data-theme="silver"] #start-button img.start-flag { filter: none; }
   .boot-logo img#boot-flag { width: 92px; }
   .boot-pro { font-size: 24px; }
   .login-flag { top: 14px; right: 16px; width: 44px; }
+}
+
+/* Winamp (Webamp) — Phase 4 */
+.winamp-root {
+  width: 550px; height: 348px; margin: 0 auto; background: #000;
+  border: 2px solid #7f7f7f; border-radius: 2px; overflow: hidden;
+  position: relative;
 }

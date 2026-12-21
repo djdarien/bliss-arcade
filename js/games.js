@@ -26,6 +26,30 @@ const GAMES = [
     pinned: false
   },
   {
+    id: "bf1942",
+    title: "Battlefield 1942",
+    short: "BF1942",
+    desc: "The 2002 classic — the free demo rebuilt for the browser, with multiplayer. Needs desktop Chrome/Edge 137+.",
+    year: 2002,
+    category: "Shooters",
+    subfolder: "WWII Shooters",
+    url: "https://bf1942.pieter.com/",
+    icon: "medal",
+    pinned: false
+  },
+  {
+    id: "wolf3d",
+    title: "Wolfenstein 3D",
+    short: "Wolfenstein 3D",
+    desc: "The 1992 original that started it all — B.J. Blazkowicz vs. Castle Wolfenstein. Shareware episode included.",
+    year: 1992,
+    category: "Shooters",
+    subfolder: "WWII Shooters",
+    url: "https://wolf.ironmule.dev/",
+    icon: "wolf",
+    pinned: false
+  },
+  {
     id: "halo",
     title: "Halo: Custom Edition",
     short: "Halo CE",
@@ -70,6 +94,18 @@ const GAMES = [
     category: "Shooters",
     subfolder: "Arena FPS",
     url: "https://q3js.com/",
+    icon: "quake",
+    pinned: false
+  },
+  {
+    id: "q2",
+    title: "Quake II",
+    short: "Quake II",
+    desc: "The 1997 Strogg campaign — the shareware demo streams straight in, or load your own PAKs for the full game.",
+    year: 1997,
+    category: "Shooters",
+    subfolder: "Arena FPS",
+    url: "https://qwasm2.m-h.org.uk/",
     icon: "quake",
     pinned: false
   },
